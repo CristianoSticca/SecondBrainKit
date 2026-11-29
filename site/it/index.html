@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Second Brain Kit</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Una memoria che i tuoi agenti AI leggono e tengono aggiornata. Markdown semplice, moduli plug-and-play, privata per progetto.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="alternate" hreflang="en" href="https://cristianosticca.github.io/SecondBrainKit/">
+<link rel="alternate" hreflang="it" href="https://cristianosticca.github.io/SecondBrainKit/it/">
+<link rel="alternate" hreflang="x-default" href="https://cristianosticca.github.io/SecondBrainKit/">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Second Brain Kit, inizio pagina">
+      <svg class="brand-mark" viewBox="0 0 28 28" aria-hidden="true">
+        <rect x="2" y="3" width="18" height="22" rx="3" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="M6 10h10M6 14h10M6 18h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <rect x="11" y="12.5" width="15" height="7" rx="2" fill="var(--marker)" transform="rotate(-8 18 16)"/>
+      </svg>
+      Second Brain Kit
+    </a>
+    <nav class="nav-links" aria-label="Sezioni">
+      <a class="opt" href="#why">Perché</a>
+      <a class="opt" href="#how">Come funziona</a>
+      <a class="opt" href="#modules">Moduli</a>
+      <a class="opt" href="#privacy">Privacy</a>
+      <a class="opt" href="#faq">FAQ</a>
+      <a class="btn btn-ghost btn-small" href="https://github.com/CristianoSticca/SecondBrainKit">GitHub</a>
+      <span class="lang" role="group" aria-label="Lingua"><a href="../" hreflang="en" lang="en" data-lang-switch="en">EN</a><span aria-current="true">IT</span></span>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Open source · Markdown semplice · funziona con Claude, Codex, Cursor</span>
+        <h1>La tua AI dimentica. <span class="hl">Il tuo second brain no.</span></h1>
+        <p class="lede">Second Brain Kit dà ai tuoi agenti un'unica memoria che leggono prima di rispondere e aggiornano mentre lavori: decisioni, persone, progetti, riunioni. Si configura in quindici minuti, poi aggiungi quello che ti serve, un modulo alla volta.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://github.com/CristianoSticca/SecondBrainKit/blob/main/guide/it/README.md">Inizia in 15 minuti →</a>
+          <a class="btn btn-ghost" href="#how">Guarda come funziona</a>
+        </div>
+        <div class="install">
+          <code id="install-cmd"><span class="prompt">$ </span>git clone https://github.com/CristianoSticca/SecondBrainKit.git &amp;&amp; cd SecondBrainKit &amp;&amp; ./brain setup</code>
+          <button class="copy" id="copy-btn" type="button" data-done="Copiato" data-fallback="Premi Ctrl+C">Copia</button>
+        </div>
+      </div>
+
+      <div class="exhibit" aria-label="Esempio: la configurazione nel terminale e una nota scritta da un agente">
+        <div class="terminal">
+          <div class="term-bar"><i></i><i></i><i></i></div>
+<pre><span class="d">$</span> ./brain setup
+
+<span class="k">[1/5] Your assistant</span>
+  <span class="c">›</span> Name <span class="d">[none]</span>: Nova
+  <span class="c">›</span> Language: Italiano  <span class="d">·</span> Time zone: Europe/Rome
+<span class="k">[3/5] Tasks</span>
+  <span class="c">›</span> In LiberaMente
+<span class="k">[4/5] Meetings and voice</span>
+  <span class="c">›</span> Wispr Flow, Plaud
+
+  <span class="g">✓</span> Vault ready at ~/SecondBrain
+  <span class="g">✓</span> Instructions installed <span class="d">(version 7c22a6fd)</span>
+  <span class="g">✓</span> 5 modules on <span class="d">· 3 steps left to do by hand</span></pre>
+        </div>
+        <article class="note" aria-label="Una nota di riunione scritta da un agente">
+          <div class="note-path">wiki/meetings/2026-03-12 - Revisione prezzi.md</div>
+          <div class="note-fm"><b>type:</b> meeting · <b>recorded-with:</b> plaud<br><b>attendees:</b> [[Anna Rossi]], [[Luca Bianchi]]<br><b>ai-first:</b> true</div>
+          <h4>For future agent</h4>
+          <p>Il team ha scelto solo il piano annuale per il lancio. <span class="hl">Anna cura la nuova pagina prezzi, entro venerdì.</span></p>
+          <h4>Decisioni</h4>
+          <p>Niente piano mensile fino al terzo trimestre.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="problem">
+    <div class="wrap section-grid">
+      <div class="margin-label">Il problema</div>
+      <div class="section-body">
+        <h2>Ogni sessione riparte da zero.</h2>
+        <p class="lede">Il contesto che ti serve è ovunque tranne dove guarda il tuo agente. Così lo rispieghi, ogni giorno.</p>
+        <div class="scatter">
+          <div class="shard"><span class="where">Cronologia chat</span><q>Come ti dicevo la settimana scorsa, il cliente…</q><small>Persa quando la conversazione finisce.</small></div>
+          <div class="shard"><span class="where">Appunti di riunione</span><q>Chi si era preso l'impegno di mandare la proposta?</q><small>Sepolti in un documento che nessuno riapre.</small></div>
+          <div class="shard"><span class="where">Posta</span><q>In quale thread c'erano i numeri finali?</q><small>Dodici risposte più in basso.</small></div>
+          <div class="shard"><span class="where">La tua testa</span><q>Sono sicuro che l'avevamo già deciso.</q><small>Non si può cercare.</small></div>
+        </div>
+        <p class="big-statement">Un second brain è un unico posto che i tuoi agenti leggono per primo e su cui scrivono mentre lavorano, così il <span class="hl">contesto si accumula</span> invece di evaporare.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="why">
+    <div class="wrap section-grid">
+      <div class="margin-label">Perché questo</div>
+      <div class="section-body">
+        <h2>Pensato per gli agenti. Tuo e basta.</h2>
+        <div class="principles">
+          <div class="principle"><h3>File semplici in una cartella tua</h3><p>Markdown, leggibile in Obsidian o in qualsiasi editor. Nessun account da noi, nessun nostro server, nessun vincolo. Spostalo, fanne il backup, versionalo con Git.</p></div>
+          <div class="principle"><h3>Scritto per il prossimo agente</h3><p>Ogni nota si apre con un paragrafo "For future agent", fatti datati, fonti e collegamenti, così qualsiasi modello la capisce senza il tuo aiuto.</p></div>
+          <div class="principle"><h3>Proattivo di default</h3><p>Gli agenti guardano nel vault prima di rispondere e salvano da soli decisioni, persone e lavoro. Alla fine ti dicono, in una riga, cosa hanno salvato.</p></div>
+          <div class="principle"><h3>Plug and play, poi lo estendi</h3><p>Un nucleo piccolo funziona da solo. Task, registratori, routine e accesso dal telefono sono moduli che attivi con un comando, oppure scrivi tu.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="how">
+    <div class="wrap section-grid">
+      <div class="margin-label">Come funziona</div>
+      <div class="section-body">
+        <h2>Tre passi, poi va da solo.</h2>
+        <div class="steps">
+          <div class="step"><h3>Configura</h3><p>Lancia <code>./brain setup</code>. Scegli un nome per il tuo assistente, o nessuno, una cartella per il vault e i moduli che vuoi. Preferisci chattare? Chiedi al tuo agente di seguire <code>SETUP.md</code>.</p></div>
+          <div class="step"><h3>Lavora come sempre</h3><p>Parla con Claude, Codex o Cursor come al solito. Leggono un unico file di istruzioni nel vault e sanno dove guardare e cosa salvare.</p></div>
+          <div class="step"><h3>Lascia che si accumuli</h3><p>Le riunioni diventano note, gli impegni diventano task, ogni mattina parte con un briefing. Più lo usi, meno devi spiegare.</p></div>
+        </div>
+        <div class="stack" role="img" aria-label="Architettura: gli agenti leggono un unico file di istruzioni dal nucleo, che include solo i moduli che hai attivato">
+          <div class="layer layer-agents"><b>I tuoi agenti</b><span>Claude Code · Claude Desktop e Cowork · Codex · Cursor</span></div>
+          <div class="flow-note">↓ leggono un unico file di istruzioni generato</div>
+          <div class="layer layer-core"><b>Nucleo</b><span>Vault · istruzioni per gli agenti · configurazione guidata · il nome del tuo assistente, o nessuno</span></div>
+          <div class="flow-note">↓ solo i moduli che hai attivato</div>
+          <div class="layer-mods">
+            <div class="mod-chip"><b>Task</b><span>Vault o LiberaMente</span></div>
+            <div class="mod-chip"><b>Registrazioni</b><span>Meet, Wispr Flow, Plaud</span></div>
+            <div class="mod-chip"><b>Routine</b><span>Mattina e sera</span></div>
+            <div class="mod-chip"><b>Contesto</b><span>Agenda e posta</span></div>
+            <div class="mod-chip"><b>Telefono</b><span>Connettore remoto</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="day">
+    <div class="wrap section-grid">
+      <div class="margin-label">Una giornata</div>
+      <div class="section-body">
+        <h2>Cosa cambia di martedì.</h2>
+        <div class="day">
+          <div class="moment key"><time>09:00</time><div><h3>Il briefing ti aspetta</h3><p>Le riunioni di ieri sono già note. L'agenda di oggi, tre priorità proposte e ciò che stai aspettando sono nella nota del giorno.</p></div></div>
+          <div class="moment"><time>10:30</time><div><h3>Registri una riunione</h3><p>Con Plaud, Wispr Flow o Google Meet. Decisioni e azioni finiscono nel progetto giusto; i tuoi impegni finiscono nella inbox dei task.</p></div></div>
+          <div class="moment"><time>14:15</time><div><h3>Chiedi, e si ricorda</h3><span class="say">"Cosa avevamo deciso sul piano annuale, e chi se ne occupa?"</span><p>La risposta arriva dalla nota della riunione, con data e collegamento.</p></div></div>
+          <div class="moment"><time>16:40</time><div><h3>Lontano dalla scrivania</h3><span class="say">"Segna che il cliente preferisce una call il giovedì."</span><p>Dal telefono, con il connettore remoto. Arriva sul tuo computer in pochi minuti.</p></div></div>
+          <div class="moment key"><time>18:30</time><div><h3>La giornata si chiude da sola</h3><p>Cosa è stato fatto, come sono andate le priorità del mattino, cosa passa a domani.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="modules">
+    <div class="wrap section-grid">
+      <div class="margin-label">Moduli</div>
+      <div class="section-body">
+        <h2>Parti piccolo. Collega quello che usi.</h2>
+        <div class="mods">
+          <article class="mod featured">
+            <div class="mod-top"><span class="mod-id">tasks-liberamente</span><span class="level">Consigliato per i task</span></div>
+            <h3>LiberaMente</h3>
+            <p>Un'app Getting Things Done per web e telefono. Il tuo agente cattura gli impegni da riunioni e note vocali direttamente nella tua inbox di LiberaMente, e legge i task in tempo reale quando chiedi cosa fare.</p>
+            <a class="btn" href="https://www.liberamente.app">Prova LiberaMente</a>
+          </article>
+          <article class="mod"><div class="mod-top"><span class="mod-id">tasks-obsidian</span><span class="level base">Base</span></div><h3>Task nel vault</h3><p>Nessun account. Una nota per task, con una vista per aperti, fatti e scaduti.</p></article>
+          <article class="mod"><div class="mod-top"><span class="mod-id">recorder-plaud</span><span class="level">Intermedio</span></div><h3>Plaud</h3><p>Riunioni, telefonate e note vocali da un dispositivo Plaud diventano note, appunti e task.</p></article>
+          <article class="mod"><div class="mod-top"><span class="mod-id">recorder-wispr-flow</span><span class="level">Intermedio</span></div><h3>Wispr Flow</h3><p>Call online e riunioni in presenza registrate sul computer diventano note di riunione.</p></article>
+          <article class="mod"><div class="mod-top"><span class="mod-id">recorder-google-meet</span><span class="level">Intermedio</span></div><h3>Google Meet</h3><p>Gli appunti di Gemini vengono esportati ogni sera e trasformati in note, senza copiare le trascrizioni.</p></article>
+          <article class="mod"><div class="mod-top"><span class="mod-id">routines</span><span class="level">Intermedio</span></div><h3>Routine quotidiane</h3><p>Un briefing al mattino e un riepilogo la sera, programmati in Claude Desktop o Cowork.</p></article>
+          <article class="mod"><div class="mod-top"><span class="mod-id">google-context</span><span class="level">Intermedio</span></div><h3>Contesto Google</h3><p>Due volte al giorno un'istantanea di agenda e posta per i briefing. Il testo delle email non viene mai copiato.</p></article>
+          <article class="mod"><div class="mod-top"><span class="mod-id">remote-access</span><span class="level adv">Avanzato</span></div><h3>Telefono e web</h3><p>Cerca e scrivi nel vault dall'app Claude, a computer spento, con un connettore che ospiti tu.</p></article>
+          <article class="mod"><div class="mod-top"><span class="mod-id">your-module</span><span class="level">Tu</span></div><h3>Il tuo</h3><p>Un altro registratore, un'altra app di task: copi una cartella, la descrivi in <code>module.json</code>, fatto.</p></article>
+          <div class="cli" aria-label="Comandi per aggiungere e togliere moduli"><span class="d">$</span> ./brain add recorder-plaud<br><span class="k">✓</span> Meeting notes is on<br><span class="k">✓</span> Plaud recorder is on<br><span class="d">$</span> ./brain remove routines<br><span class="k">✓</span> Daily routines is off</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="privacy">
+    <div class="wrap section-grid">
+      <div class="margin-label">Privacy</div>
+      <div class="section-body">
+        <h2>Privato per progetto, non per promessa.</h2>
+        <p class="lede">Il kit gira sul tuo computer e non fa richieste di rete. Le regole che seguono i tuoi agenti dicono cosa non entra mai nel vault, e ogni modulo dichiara cosa esce dalla tua macchina.</p>
+        <div class="ledger">
+          <div class="ledger-col never"><h3>Mai salvato nel vault</h3><ul><li>Password, chiavi API e token</li><li>Dati sanitari e finanze personali</li><li>Documenti d'identità, indirizzi, numeri di telefono</li><li>Trascrizioni e testo delle email</li><li>Dati privati di altre persone oltre a nome e ruolo</li></ul></div>
+          <div class="ledger-col stays"><h3>Sempre nelle tue mani</h3><ul><li>Le note sono file Markdown nella tua cartella</li><li>Le cartelle private si leggono solo quando lo chiedi</li><li>I passi irreversibili aspettano il tuo sì</li><li>Il connettore per il telefono gira nel tuo account cloud e non può cancellare</li><li>Ogni modulo ha una sezione "What leaves your machine"</li></ul></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="who">
+    <div class="wrap section-grid">
+      <div class="margin-label">Per chi è</div>
+      <div class="section-body">
+        <h2>Per chi ha un lavoro fatto di conversazioni.</h2>
+        <div class="who"><span>Team lead</span><span>Consulenti</span><span>Product</span><span>Founder</span><span>Ricercatori</span><span>Studenti</span><span>Chi usa Obsidian</span><span>Chi è stanco di ripetersi</span></div>
+        <div class="levels">
+          <div class="lvl"><span class="t">Base · 15 min</span><h3>Una memoria che funziona</h3><p>Vault, istruzioni e task nel vault. Un agente, nessun account.</p></div>
+          <div class="lvl"><span class="t">Intermedio · 1 ora</span><h3>Riunioni e ritmo</h3><p>Le registrazioni diventano note e task; briefing ogni mattina e sera; task in LiberaMente.</p></div>
+          <div class="lvl"><span class="t">Avanzato · mezza giornata</span><h3>Ovunque tu sia</h3><p>Il vault dal telefono a computer spento; più agenti con un solo insieme di regole.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap section-grid">
+      <div class="margin-label">FAQ</div>
+      <div class="section-body">
+        <h2>Domande.</h2>
+        <div class="faq">
+          <details><summary>Quanto costa?</summary><p>Il kit è gratuito e open source con licenza AGPL-3.0. Paghi solo quello che usi già: il tuo abbonamento AI e gli eventuali servizi che un modulo collega (LiberaMente, Wispr Flow, Plaud). Per la maggior parte dei vault il connettore per il telefono rientra nel piano gratuito di Cloudflare.</p></details>
+          <details><summary>Con quali agenti funziona?</summary><p>Con qualsiasi agente che sappia leggere i file di una cartella: Claude Code, Claude Desktop e Cowork con accesso alla cartella, Codex, Cursor. La configurazione scrive i file che ognuno di loro cerca.</p></details>
+          <details><summary>Devo saper programmare?</summary><p>No. Lanci un comando e rispondi alle domande, oppure chiedi al tuo agente di fare la configurazione seguendo SETUP.md. Solo il modulo avanzato per il telefono richiede qualche passaggio tecnico.</p></details>
+          <details><summary>Devo chiamarlo "second brain"? Posso dargli un nome?</summary><p>Dai al tuo assistente il nome che vuoi, o nessuno. Con un nome, gli agenti capiscono che "Nova, cosa avevamo deciso?" vuol dire "guarda nel mio second brain".</p></details>
+          <details><summary>Uso già Obsidian. Mi rovina il vault?</summary><p>No. Indica alla configurazione il tuo vault esistente: il kit aggiunge le sue cartelle e una cartella <code>_kit</code>, e non modifica né cancella mai le tue note.</p></details>
+          <details><summary>Dove finiscono i miei dati?</summary><p>Le note restano nella tua cartella. Quello che il tuo agente legge viene inviato al suo fornitore del modello, alle condizioni di quel fornitore, come in ogni uso dell'AI. Il README di ogni modulo dice esattamente cosa invia e a chi.</p></details>
+          <details><summary>Posso aggiungere uno strumento che non c'è?</summary><p>Sì. Un modulo è una cartella con una breve descrizione, le regole che aggiunge per gli agenti e un prompt opzionale. Copia quello più simile e adattalo; i contributi sono benvenuti.</p></details>
+          <details><summary>Il kit è in inglese. Il mio assistente può parlare italiano?</summary><p>Sì. Durante la configurazione scegli la lingua: gli agenti ti rispondono e scrivono le note in italiano. Il codice e i file del repository sono in inglese, e c'è una guida completa in italiano.</p></details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap">
+      <h2>Smetti di spiegare. <span class="hl">Inizia ad accumulare.</span></h2>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/CristianoSticca/SecondBrainKit#readme">Scarica il kit da GitHub →</a>
+        <a class="btn btn-ghost" href="https://github.com/CristianoSticca/SecondBrainKit/blob/main/guide/it/README.md">Leggi la guida</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Second Brain Kit · open source con licenza AGPL-3.0</span>
+    <span><a href="https://github.com/CristianoSticca/SecondBrainKit">GitHub</a> · <a href="../" hreflang="en" lang="en" data-lang-switch="en">English</a> · <a href="https://github.com/CristianoSticca/SecondBrainKit/blob/main/CONTRIBUTING.md">Contribuisci</a></span>
+  </div>
+</footer>
+
+<script src="../assets/site.js"></script>
+</body>
+</html>
