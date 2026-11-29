@@ -1,0 +1,22 @@
+{
+  "id": "google-context",
+  "name": "Google context snapshot",
+  "summary": "Twice a day, a short Markdown snapshot of agenda, mail to look at and documents you changed, for each Google account.",
+  "category": "context",
+  "level": "intermediate",
+  "requires": [],
+  "conflicts": [],
+  "needs": [
+    "A Google account",
+    "The snapshot Apps Script installed in each account",
+    "Google Drive for desktop syncing the snapshot folder"
+  ],
+  "settings": {
+    "google_context_dir": "Local folder where Google Drive for desktop syncs the snapshot folder"
+  },
+  "data_leaves_your_machine": "Nothing new: snapshots stay in your Google Drive and your computer. Mail bodies are never copied; excerpts are off by default.",
+  "next_steps": [
+    "Install modules/google-context/ContextSnapshot.gs in each Google account and run setup",
+    "Make sure Google Drive for desktop syncs the SecondBrain-Context folder"
+  ]
+}

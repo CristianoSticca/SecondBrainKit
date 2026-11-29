@@ -1,0 +1,21 @@
+{
+  "id": "recorder-wispr-flow",
+  "name": "Wispr Flow recorder",
+  "summary": "Meetings recorded with Wispr Flow (online calls and in-person meetings) become meeting notes.",
+  "category": "recorder",
+  "level": "intermediate",
+  "requires": [
+    "meetings"
+  ],
+  "conflicts": [],
+  "needs": [
+    "Wispr Flow with Meeting Recorder",
+    "The Wispr Flow MCP connector added to your agent"
+  ],
+  "data_leaves_your_machine": "Recordings and transcripts are stored by Wispr Flow under its own terms; the agent reads them through the connector.",
+  "next_steps": [
+    "Turn on the Wispr Flow meeting recorder",
+    "Add the Wispr Flow connector to your agent",
+    "Test it: \"process my Wispr Flow meetings\""
+  ]
+}

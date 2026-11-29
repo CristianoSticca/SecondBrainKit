@@ -1,0 +1,8 @@
+{
+  "assistant_name": "",
+  "language": "English",
+  "timezone": "Europe/London",
+  "vault_path": "~/SecondBrain",
+  "modules": ["tasks-obsidian"],
+  "settings": {}
+}

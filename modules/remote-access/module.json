@@ -1,0 +1,20 @@
+{
+  "id": "remote-access",
+  "name": "Phone and web access",
+  "summary": "Search, read and add to your vault from your phone or the web, even when your computer is off, through a remote MCP connector you host.",
+  "category": "remote",
+  "level": "advanced",
+  "requires": [],
+  "conflicts": [],
+  "needs": [
+    "The vault in a private GitHub repository, synced by Obsidian Git",
+    "A Cloudflare account",
+    "Node.js to deploy"
+  ],
+  "data_leaves_your_machine": "The vault is read from your private GitHub repository by a Worker in your own Cloudflare account. A search index is cached in your Cloudflare KV.",
+  "next_steps": [
+    "Put the vault in a private GitHub repository with the Obsidian Git plugin",
+    "Deploy the connector: modules/remote-access/connector/README.md",
+    "Add it to Claude as a custom connector: <worker-url>/mcp"
+  ]
+}

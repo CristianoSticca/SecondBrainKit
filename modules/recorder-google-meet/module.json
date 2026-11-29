@@ -1,0 +1,24 @@
+{
+  "id": "recorder-google-meet",
+  "name": "Google Meet recorder",
+  "summary": "Gemini notes from Google Meet are exported every evening as Markdown files and become meeting notes.",
+  "category": "recorder",
+  "level": "intermediate",
+  "requires": [
+    "meetings"
+  ],
+  "conflicts": [],
+  "needs": [
+    "Google Workspace with \"Take notes with Gemini\" in Meet",
+    "Google Drive for desktop, or a Google Drive connector",
+    "The export Apps Script installed in your Google account"
+  ],
+  "settings": {
+    "google_meet_export_dir": "Local folder where Google Drive for desktop syncs the export folder"
+  },
+  "data_leaves_your_machine": "Nothing new: notes already live in your Google Drive. The script copies them into a Drive folder in the same account.",
+  "next_steps": [
+    "Install modules/recorder-google-meet/ExportMeetNotes.gs in script.google.com and run setup",
+    "Make sure Google Drive for desktop syncs the SecondBrain-Export folder"
+  ]
+}

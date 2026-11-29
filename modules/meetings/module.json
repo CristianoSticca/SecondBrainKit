@@ -1,0 +1,16 @@
+{
+  "id": "meetings",
+  "name": "Meeting notes",
+  "summary": "Shared rules that turn any recording or meeting export into a meeting note, decisions and tasks. Recorder modules plug into it.",
+  "category": "meetings",
+  "level": "intermediate",
+  "requires": [],
+  "conflicts": [],
+  "needs": [
+    "At least one recorder module: recorder-google-meet, recorder-wispr-flow or recorder-plaud"
+  ],
+  "data_leaves_your_machine": "Nothing by itself. Each recorder module states its own data flow.",
+  "next_steps": [
+    "Enable at least one recorder: ./brain add recorder-plaud (or recorder-wispr-flow, recorder-google-meet)"
+  ]
+}

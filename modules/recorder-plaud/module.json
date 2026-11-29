@@ -1,0 +1,21 @@
+{
+  "id": "recorder-plaud",
+  "name": "Plaud recorder",
+  "summary": "In-person meetings, phone calls and voice memos recorded with a Plaud device become meeting notes, captures and tasks.",
+  "category": "recorder",
+  "level": "intermediate",
+  "requires": [
+    "meetings"
+  ],
+  "conflicts": [],
+  "needs": [
+    "A Plaud recorder",
+    "The Plaud MCP connector added to your agent"
+  ],
+  "data_leaves_your_machine": "Recordings and transcripts are stored by Plaud under its own terms; the agent reads them through the connector.",
+  "next_steps": [
+    "Pair your Plaud device and let recordings sync",
+    "Add the Plaud connector to your agent",
+    "Test it with a short memo: \"process my Plaud recordings\""
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "routines",
+  "name": "Daily routines",
+  "summary": "A morning briefing (process new meetings, agenda, three priorities) and an evening wrap-up, written in the daily note.",
+  "category": "routines",
+  "level": "intermediate",
+  "requires": [],
+  "conflicts": [],
+  "needs": [
+    "An agent that can run scheduled tasks (for example Claude Desktop or Cowork scheduled tasks), or you start them by hand"
+  ],
+  "settings": {
+    "morning_time": "When the morning routine runs, for example 09:00",
+    "evening_time": "When the evening wrap-up runs, for example 18:30"
+  },
+  "data_leaves_your_machine": "Nothing new. The routines read the sources of your other modules and your agent's connectors.",
+  "next_steps": [
+    "Create two scheduled tasks in Claude Desktop or Cowork with the text in generated/routine-morning.txt and generated/routine-evening.txt",
+    "Try it now: \"morning briefing\""
+  ]
+}
