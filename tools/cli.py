@@ -4,6 +4,8 @@
   ./brain setup            guided setup: a few questions, then vault, instructions and next steps
   ./brain add <module>     turn a module on (with what it requires) and install
   ./brain remove <module>  turn a module off and install
+  ./brain next             the steps only you can do (connectors, scheduled tasks), one at a time
+  ./brain next --all       the same, including the steps already done
   ./brain status           what is on, what is installed, what is left to do
   ./brain modules          every module, with a one-line summary
 
@@ -20,6 +22,7 @@ from typing import Callable, Dict, List, Optional
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import kit  # noqa: E402
+import guide  # noqa: E402
 
 CONFIG = kit.DEFAULT_CONFIG
 
@@ -170,22 +173,29 @@ def install_now(config: Path, global_files: bool = False) -> kit.Build:
     return b
 
 
-def next_steps(module_ids: List[str]) -> None:
+def ui():
+    from types import SimpleNamespace
+    return SimpleNamespace(say=say, bold=bold, dim=dim, cyan=cyan, yellow=yellow, OK=OK, ARROW=ARROW)
+
+
+def effects(asker: Asker) -> guide.Effects:
+    return guide.Effects(interactive=asker.answers is None and sys.stdin.isatty() and sys.stdout.isatty())
+
+
+def offer_guide(asker: Asker, config: Path, only: Optional[List[str]] = None) -> None:
+    """List the steps only the user can do, then offer to walk through them now."""
+    cfg = kit.load_config(config)
     available = kit.load_modules()
-    shown = False
-    has_recorder = any(available[m].category == "recorder" for m in module_ids)
-    for mod_id in module_ids:
-        steps = available[mod_id].meta.get("next_steps", [])
-        if mod_id == "meetings" and has_recorder:
-            continue
-        if not steps:
-            continue
-        if not shown:
-            print(f"\n{bold('What is left to do by hand')}")
-            shown = True
-        say(bold(available[mod_id].meta["name"]))
-        for s in steps:
-            say(f"  {DOT} {s}")
+    left = [s for s in guide.pending(cfg, available, config) if only is None or s.module in only]
+    if not left:
+        return
+    print(f"\n{bold('Steps only you can do')}  {dim(f'{len(left)} left')}")
+    for s in left:
+        say(f"{DOT} {s.title}")
+    if asker.yes("Go through them now, one at a time?", True) and not asker.ended:
+        guide.walk(asker, cfg, available, config, ui(), effects(asker), only=only)
+    else:
+        say(f"Whenever you are ready: {cyan('./brain next')}")
 
 
 def ask_settings(asker: Asker, mod: kit.Module, settings: Dict[str, str]) -> None:
@@ -325,10 +335,8 @@ def cmd_setup(asker: Asker, config: Path = CONFIG, install: bool = True) -> int:
     say(f"{OK} Vault ready at {vault}")
     b = install_now(config, global_files)
     say(f"{OK} Instructions installed {dim('(version ' + b.version + ')')}")
-    next_steps(modules)
-    print(f"\n{bold('Try it')}")
-    say(f"Open {vault} in Obsidian, then start a new session of your agent in that folder and say:")
-    say(cyan("  \"note that I started my second brain today\""))
+    offer_guide(asker, config)
+    print()
     say(f"Change your mind any time: {cyan('./brain add <module>')} or {cyan('./brain remove <module>')}.\n")
     return 0
 
@@ -360,7 +368,7 @@ def cmd_add(asker: Asker, mod_id: str, config: Path = CONFIG) -> int:
     for m in added:
         say(f"{OK} {available[m].meta['name']} is on")
     say(dim(f"Instructions updated (version {b.version}). Start a new agent session to use them."))
-    next_steps(added)
+    offer_guide(asker, config, only=added)
     return 0
 
 
@@ -404,9 +412,21 @@ def cmd_status(config: Path = CONFIG) -> int:
     for mod in available.values():
         mark = OK if mod.id in cfg.modules else dim("○")
         say(f"{mark} {mod.id:<22} {dim(mod.meta.get('summary', ''))}")
-    next_steps(cfg.modules)
+    guide.summary(cfg, available, config, ui())
     print()
     return 0
+
+
+def cmd_next(asker: Asker, config: Path = CONFIG, include_done: bool = False) -> int:
+    if not config.exists():
+        say("No configuration yet: run ./brain setup")
+        return 1
+    cfg = kit.load_config(config)
+    available = kit.load_modules()
+    kit.build(cfg, available)  # stops with a clear error if the configuration is incomplete
+    install_now(config)        # so the texts to paste in generated/ are current
+    print(f"\n{bold('Steps only you can do')}")
+    return guide.walk(asker, cfg, available, config, ui(), effects(asker), include_done=include_done)
 
 
 def cmd_modules() -> int:
@@ -429,6 +449,8 @@ def main(argv: Optional[List[str]] = None) -> int:
             return cmd_add(asker, rest[0]) if command == "add" else cmd_remove(rest[0])
         if command == "status":
             return cmd_status()
+        if command in ("next", "guide") and rest in ([], ["--all"]):
+            return cmd_next(asker, include_done=rest == ["--all"])
         if command == "modules":
             return cmd_modules()
     except kit.KitError as exc:

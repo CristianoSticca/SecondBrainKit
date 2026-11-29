@@ -24,7 +24,33 @@ modules/<id>/
 | `needs` | Accounts, connectors or devices the user must have |
 | `settings` | Values `./brain` asks for, as `{"key": "question"}`; use them as `{{key}}` |
 | `data_leaves_your_machine` | One honest sentence |
-| `next_steps` | What only the user can do after enabling it |
+| `guide` | The steps only the user can do after enabling it, walked one at a time by `./brain next` (see below) |
+
+## Guide steps
+
+Each step in `guide` is an object; `./brain next` shows them in order and remembers which are done.
+
+```json
+{
+  "id": "connector",
+  "title": "Connect Plaud to your agent",
+  "how": ["Claude: Settings > Connectors, add Plaud and sign in with your Plaud account."],
+  "open": "https://claude.ai/settings/connectors",
+  "copy": "generated/routine-morning.txt",
+  "try": "process my Plaud recordings"
+}
+```
+
+| Field | Meaning |
+| --- | --- |
+| `id` | Stable within the module: done steps are remembered as `<module>:<id>` |
+| `title` | One line, starting with a verb |
+| `how` | What to do, one short sentence per line |
+| `open` | A page the CLI offers to open in the browser (optional) |
+| `copy` | A file, relative to the kit folder, whose text the user pastes somewhere: shown and copied to the clipboard (optional) |
+| `try` | A sentence to say in a new agent session to check that the step worked (optional) |
+
+Text fields can use the placeholders below. Keep steps few and concrete: anything the kit can do itself belongs in the code, not in a step.
 
 ## Placeholders
 

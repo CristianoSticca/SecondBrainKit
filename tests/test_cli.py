@@ -49,7 +49,7 @@ class CliTests(unittest.TestCase):
         self.assertEqual(data["settings"], {"morning_time": "09:00", "evening_time": "18:30"})
         self.assertTrue((vault / "_kit/prompts/recorder-plaud/prompt.md").exists())
         self.assertIn('"Nova"', (vault / "_kit/INSTRUCTIONS.md").read_text())
-        self.assertIn("What is left to do by hand", out)
+        self.assertIn("Steps only you can do", out)
         self.assertFalse((self.tmp / "home/.claude/CLAUDE.md").exists())
 
     def test_setup_with_no_name_and_defaults(self):

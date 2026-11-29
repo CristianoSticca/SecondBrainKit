@@ -99,7 +99,7 @@ function main(argv) {
   }
 
   console.log(dim(`  Kit folder: ${target}`));
-  console.log(dim(`  Later, from that folder: ${brain} add <module> · ${brain} remove <module> · ${brain} status`));
+  console.log(dim(`  Later, from that folder: ${brain} next · ${brain} add <module> · ${brain} remove <module> · ${brain} status`));
   if (!runSetup && !hasConfig) console.log(`  Next: ${cyan(`cd ${folders[0] || DEFAULT_FOLDER} && ${brain} setup`)}`);
   console.log();
   return code;

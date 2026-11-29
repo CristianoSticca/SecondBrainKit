@@ -17,8 +17,34 @@
     "google_meet_export_dir": "Local folder where Google Drive for desktop syncs the export folder"
   },
   "data_leaves_your_machine": "Nothing new: notes already live in your Google Drive. The script copies them into a Drive folder in the same account.",
-  "next_steps": [
-    "Install modules/recorder-google-meet/ExportMeetNotes.gs in script.google.com and run setup",
-    "Make sure Google Drive for desktop syncs the SecondBrain-Export folder"
+  "guide": [
+    {
+      "id": "script",
+      "title": "Install the Meet export script",
+      "how": [
+        "Open script.google.com with the account you use for Meet and create a new project.",
+        "Paste the script (copied below), save, choose the setup function and press Run; authorize it.",
+        "It creates the SecondBrain-Export folder in your Drive, exports the last month and runs again every evening."
+      ],
+      "open": "https://script.google.com",
+      "copy": "modules/recorder-google-meet/ExportMeetNotes.gs"
+    },
+    {
+      "id": "drive",
+      "title": "Sync the export folder to this computer",
+      "how": [
+        "In Google Drive for desktop, make sure SecondBrain-Export is synced (Stream or Mirror both work).",
+        "Its local folder must match: {{google_meet_export_dir}}"
+      ],
+      "open": "https://www.google.com/drive/download/"
+    },
+    {
+      "id": "try",
+      "title": "Process the exported meetings",
+      "how": [
+        "Say the sentence below in a new agent session in the vault."
+      ],
+      "try": "process my Google Meet notes"
+    }
   ]
 }

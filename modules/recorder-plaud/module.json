@@ -13,9 +13,31 @@
     "The Plaud MCP connector added to your agent"
   ],
   "data_leaves_your_machine": "Recordings and transcripts are stored by Plaud under its own terms; the agent reads them through the connector.",
-  "next_steps": [
-    "Pair your Plaud device and let recordings sync",
-    "Add the Plaud connector to your agent",
-    "Test it with a short memo: \"process my Plaud recordings\""
+  "guide": [
+    {
+      "id": "device",
+      "title": "Pair your Plaud device",
+      "how": [
+        "In the Plaud app, pair the device and check that a recording syncs and gets a summary."
+      ],
+      "open": "https://www.plaud.ai"
+    },
+    {
+      "id": "connector",
+      "title": "Connect Plaud to your agent",
+      "how": [
+        "Claude: Settings > Connectors, add Plaud and sign in with your Plaud account."
+      ],
+      "open": "https://claude.ai/settings/connectors"
+    },
+    {
+      "id": "try",
+      "title": "Process a test memo",
+      "how": [
+        "Record a 30-second voice memo with one commitment, for example \"send the quote by Friday\".",
+        "When Plaud has synced it, say the sentence below in a new agent session in the vault: you should get a capture and a task."
+      ],
+      "try": "process my Plaud recordings"
+    }
   ]
 }

@@ -14,6 +14,6 @@ It copies the kit into the folder and starts the guided setup: a name for your a
 - **Options:** `--no-setup` only copies the files; `--version`; `--help`.
 - **Privacy:** nothing is sent anywhere. The package contains the kit itself and downloads nothing else.
 
-After setup, from the kit folder: `./brain add <module>`, `./brain remove <module>`, `./brain status`.
+After the questions it walks you through the steps only you can do (connectors, scheduled tasks), one at a time. Later, from the kit folder: `./brain next` (steps still to do), `./brain add <module>`, `./brain remove <module>`, `./brain status`.
 
 License: AGPL-3.0-only.

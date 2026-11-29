@@ -28,16 +28,35 @@ cd SecondBrainKit
 
 Answer the questions. For a first run: any name or none, a new folder for the vault, tasks "In the vault", no recordings, routines optional. The command creates the vault, writes `_kit/INSTRUCTIONS.md` inside it, plus `CLAUDE.md` and `AGENTS.md` pointers so agents find the instructions on their own.
 
-### 2. Open the vault
+### 2. Do the steps only you can do
+
+Some things the kit cannot do for you: opening the vault in Obsidian, signing in to a connector, creating a scheduled task. At the end of the setup the CLI lists them and offers to walk you through them, one at a time:
+
+```
+[4/11] Connect Plaud to your agent  Plaud recorder
+  Claude: Settings > Connectors, add Plaud and sign in with your Plaud account.
+  Link: https://claude.ai/settings/connectors
+  › Open it now? [Y/n]:
+  › Enter when done, s to skip, q to stop:
+```
+
+- **Link:** the right page opens in your browser.
+- **Text to paste** (for example the prompt of a scheduled task) is shown and copied to the clipboard.
+- **Say:** a sentence to try in a new agent session, to check that the step works.
+- **Enter** marks the step done, **s** skips it for now, **q** stops. The kit remembers what is done (in `local/guide.json`).
+
+Pick up where you left off with `./brain next`. `./brain next --all` shows every step again, and `./brain status` lists them with a ✓ next to the done ones. When you `./brain add` a module, the CLI offers its steps right away.
+
+### 3. Open the vault
 
 Open the folder in Obsidian ("Open folder as vault"). You will see `Inbox`, `wiki` (people, projects, meetings, days, concepts, logs), `Logs` and `Bases`. Two example notes show the format: delete them when you have real ones.
 
-### 3. Connect your agent
+### 4. Connect your agent
 
 - **Claude Code, Codex, Cursor:** start a session inside the vault folder. To have the second brain in every project, run `python3 tools/kit.py install --global` (it adds a marked block to `~/.claude/CLAUDE.md` and `~/.codex/AGENTS.md`).
 - **Claude Desktop or Cowork:** give it access to the vault folder, then paste `generated/claude-account.txt` once into your personal preferences.
 
-### 4. Use it
+### 5. Use it
 
 Talk normally. Useful phrases:
 
@@ -51,6 +70,8 @@ At the end of meaningful work, agents tell you in one line what they saved.
 ---
 
 ## Intermediate
+
+Every module below has a few steps only you can do (an account, a connector, a scheduled task). `./brain add` offers to walk you through them, and `./brain next` picks them up later.
 
 ### Tasks in LiberaMente
 

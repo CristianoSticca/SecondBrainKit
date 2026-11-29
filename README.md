@@ -16,7 +16,7 @@ cd SecondBrainKit
 ./brain setup
 ```
 
-The setup asks five groups of questions (name, vault, tasks, recordings, routines), creates the vault, installs the instructions for your agents and tells you exactly what is left to do by hand. Prefer chatting? Open the folder with your agent and say "set up my second brain following SETUP.md".
+The setup asks five groups of questions (name, vault, tasks, recordings, routines), creates the vault and installs the instructions for your agents. Then it walks you through what only you can do (opening the vault in Obsidian, signing in to connectors, creating scheduled tasks) one step at a time: it opens the right page, copies the text to paste, and waits for you. Stop whenever you like and pick up later with `./brain next`. Prefer chatting? Open the folder with your agent and say "set up my second brain following SETUP.md".
 
 ## Why
 
@@ -54,8 +54,9 @@ Every AI session starts from scratch. You explain your projects, your team and l
 Add or remove one any time:
 
 ```sh
-./brain add recorder-plaud
+./brain add recorder-plaud    # then offers its steps: pair the device, connect, try it
 ./brain remove routines
+./brain next                  # the steps by hand still to do, one at a time
 ./brain status
 ```
 

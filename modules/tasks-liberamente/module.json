@@ -13,9 +13,32 @@
     "The LiberaMente MCP connector added to your agent"
   ],
   "data_leaves_your_machine": "Task titles, notes and status are stored in your LiberaMente account.",
-  "next_steps": [
-    "Create a LiberaMente account: https://www.liberamente.app",
-    "Add the LiberaMente connector to your agent (Claude: Settings > Connectors)",
-    "Test it: \"capture a test task in my inbox\""
+  "guide": [
+    {
+      "id": "account",
+      "title": "Create your LiberaMente account",
+      "how": [
+        "Sign up on the LiberaMente website or app and log in once."
+      ],
+      "open": "https://www.liberamente.app"
+    },
+    {
+      "id": "connector",
+      "title": "Connect LiberaMente to your agent",
+      "how": [
+        "Claude (app, Desktop, Cowork): Settings > Connectors, add LiberaMente and sign in with your LiberaMente account.",
+        "Other agents: add LiberaMente as an MCP server, as their documentation explains."
+      ],
+      "open": "https://claude.ai/settings/connectors"
+    },
+    {
+      "id": "try",
+      "title": "Capture a test task",
+      "how": [
+        "Start a new agent session in the vault, then say the sentence below.",
+        "It should appear in your LiberaMente inbox."
+      ],
+      "try": "capture a test task in my inbox"
+    }
   ]
 }
