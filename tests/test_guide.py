@@ -114,7 +114,9 @@ class GuideTests(unittest.TestCase):
             guide.walk(cli.Asker(["y", "", "y", "", "q"]), cfg, self.available, self.config, cli.ui(),
                        effects, only=["tasks-liberamente", "routines"])
         self.assertEqual(opened, ["https://www.liberamente.app", "https://claude.ai/settings/connectors"])
-        self.assertEqual(copied, [])
+        self.assertEqual(copied, ["https://www.liberamente.app/api/mcp"])  # the custom connector address
+        self.assertIn("Add custom connector", out.getvalue())
+        copied.clear()
         with redirect_stdout(out):
             guide.walk(cli.Asker(["", "q"]), cfg, self.available, self.config, cli.ui(), effects, only=["routines"])
         self.assertEqual(len(copied), 2)  # shown before each answer: morning, then evening

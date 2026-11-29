@@ -10,7 +10,7 @@
   ],
   "needs": [
     "A LiberaMente account",
-    "The LiberaMente MCP connector added to your agent"
+    "The LiberaMente MCP connector (https://www.liberamente.app/api/mcp) added to your agent"
   ],
   "data_leaves_your_machine": "Task titles, notes and status are stored in your LiberaMente account.",
   "guide": [
@@ -26,10 +26,14 @@
       "id": "connector",
       "title": "Connect LiberaMente to your agent",
       "how": [
-        "Claude (app, Desktop, Cowork): Settings > Connectors, add LiberaMente and sign in with your LiberaMente account.",
-        "Other agents: add LiberaMente as an MCP server, as their documentation explains."
+        "LiberaMente is a custom connector: its address is in the LiberaMente app, Settings > AI agents (Agenti AI), and below.",
+        "Claude (app, Desktop, Cowork): Settings > Connectors > Add custom connector, paste the address, then sign in to LiberaMente when asked.",
+        "Claude Code: run claude mcp add --transport http liberamente https://www.liberamente.app/api/mcp, then type /mcp in a session and sign in to LiberaMente in the browser. (An API key from LiberaMente, Settings > AI agents, is an optional alternative for terminals without a browser.)",
+        "ChatGPT, Cursor and other MCP clients: the same page in LiberaMente has their instructions.",
+        "Access level: choose Full access, so the agent can also update and complete tasks (it never deletes for good). Read and add is enough if you only want capture."
       ],
-      "open": "https://claude.ai/settings/connectors"
+      "open": "https://claude.ai/settings/connectors",
+      "copy": "modules/tasks-liberamente/connector-url.txt"
     },
     {
       "id": "try",
