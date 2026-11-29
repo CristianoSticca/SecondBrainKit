@@ -101,6 +101,26 @@
     </div>
   </section>
 
+  <section class="brain" id="brain">
+    <div class="wrap brain-grid">
+      <div class="brain-copy">
+        <div class="margin-label">Your second brain</div>
+        <h2>Every note you keep, <span class="hl">linked to the rest.</span></h2>
+        <p class="lede">Agents don't just file notes, they connect them: a meeting links to its project, a decision to the people who made it. After a few months, the vault looks like this, and every link is context you no longer have to give.</p>
+        <ul class="legend">
+          <li><span class="dot syn"></span><span><b>Linked notes.</b> Projects, meetings, decisions, each one pointing to what it belongs to.</span></li>
+          <li><span class="dot per"></span><span><b>People.</b> One note per person, with their role and every meeting they were in.</span></li>
+          <li><span class="dot loo"></span><span><b>Everything else.</b> Daily logs and quick captures, waiting for their first link.</span></li>
+        </ul>
+      </div>
+      <div class="brain-stage" data-brain data-text='{"hubs": [["Pricing review", "meeting"], ["Anna Rossi", "person"], ["Launch plan", "project"], ["Weekly 1:1", "meeting"], ["Second brain setup", "project"], ["Annual pricing", "decision"], ["Luca Bianchi", "person"], ["Hiring plan", "project"], ["Customer interviews", "project"], ["Q3 roadmap", "project"], ["Board update", "meeting"], ["Marta Verdi", "person"], ["Onboarding flow", "project"], ["Weekly review", "meeting"]], "people": ["Giulia Neri", "Paolo Greco", "Sara Conti", "Marco Gallo", "Elena Costa", "Davide Fontana"], "kinds": {"meeting": "Meeting", "project": "Project", "decision": "Decision", "person": "Person", "log": "Daily log"}, "link": "link", "links": "links", "nolinks": "no links yet", "notes": {"meeting": ["Sprint planning", "Client call", "Design review", "Team sync", "Pricing review", "Retro", "Investor call", "Partner check-in"], "project": ["Website relaunch", "Mobile app", "Data migration", "Referral program", "Support playbook", "Brand refresh", "API v2"], "decision": ["Annual plan only", "Hire a designer", "Move to weekly releases", "Drop the free tier", "Open the beta"]}}' role="img" aria-label="An animated graph of a vault: hundreds of notes as glowing points, the linked ones joined by thin lines, turning slowly.">
+        <canvas></canvas>
+        <span class="brain-hint" aria-hidden="true">drag to turn · click a note</span>
+        <div class="brain-card" hidden aria-live="polite"><div><b></b><span></span></div><button type="button" aria-label="Close">×</button></div>
+      </div>
+    </div>
+  </section>
+
   <section class="section" id="why">
     <div class="wrap section-grid">
       <div class="margin-label">Why this one</div>
