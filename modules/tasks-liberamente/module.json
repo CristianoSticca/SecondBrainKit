@@ -28,7 +28,7 @@
       "how": [
         "LiberaMente is a custom connector: its address is in the LiberaMente app, Settings > AI agents (Agenti AI), and below.",
         "Claude (app, Desktop, Cowork): Settings > Connectors > Add custom connector, paste the address, then sign in to LiberaMente when asked.",
-        "Claude Code: in LiberaMente, Settings > AI agents > Create API key, then run: claude mcp add --transport http liberamente https://www.liberamente.app/api/mcp --header \"Authorization: Bearer <key>\"",
+        "Claude Code: run claude mcp add --transport http liberamente https://www.liberamente.app/api/mcp, then type /mcp in a session and sign in to LiberaMente in the browser. (An API key from LiberaMente, Settings > AI agents, is an optional alternative for terminals without a browser.)",
         "ChatGPT, Cursor and other MCP clients: the same page in LiberaMente has their instructions.",
         "Access level: choose Full access, so the agent can also update and complete tasks (it never deletes for good). Read and add is enough if you only want capture."
       ],
