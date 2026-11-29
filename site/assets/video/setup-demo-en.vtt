@@ -1,0 +1,290 @@
+WEBVTT
+
+1
+00:00:00.900 --> 00:00:04.530
+Your AI forgets. Your second brain doesn't.
+
+2
+00:00:05.630 --> 00:00:10.868
+In about fifteen minutes, you'll go from one
+command to your first morning briefing.
+
+3
+00:00:11.168 --> 00:00:15.470
+You need Node, Python, Obsidian and a Claude
+account.
+
+4
+00:00:17.070 --> 00:00:22.932
+Open a terminal in an empty folder and run
+npx create-second-brain.
+
+5
+00:00:24.832 --> 00:00:29.950
+Want to try it first without installing
+anything? Run the same thing inside Docker.
+
+6
+00:00:30.250 --> 00:00:34.144
+When you're done, delete the volume and it's
+all gone.
+
+7
+00:00:35.744 --> 00:00:40.502
+Five short questions. Give your assistant a
+name, or leave it empty.
+
+8
+00:00:42.202 --> 00:00:46.192
+Language and time zone are detected for you:
+just press Enter.
+
+9
+00:00:46.492 --> 00:00:51.249
+Then the vault folder: a new one, or an
+Obsidian vault you already use.
+
+10
+00:00:51.099 --> 00:00:53.650
+The kit never deletes anything in it.
+
+11
+00:00:54.550 --> 00:00:58.879
+Where should your tasks live? The vault is
+the simplest start.
+
+12
+00:00:58.729 --> 00:01:02.452
+We'll pick LiberaMente, a task app for web
+and phone.
+
+13
+00:01:03.552 --> 00:01:07.446
+What do you record? We'll take Wispr Flow
+and Plaud.
+
+14
+00:01:08.346 --> 00:01:13.992
+Daily routines: yes. Phone access is
+advanced, so we'll add it at the end.
+
+15
+00:01:14.892 --> 00:01:19.194
+Set the briefing times, check the summary,
+and confirm.
+
+16
+00:01:21.094 --> 00:01:25.932
+In a few seconds, your vault and the
+instructions for your agents are ready.
+
+17
+00:01:25.782 --> 00:01:27.844
+Nothing has left your computer.
+
+18
+00:01:30.644 --> 00:01:34.319
+Some steps only you can do, like signing in
+to an app.
+
+19
+00:01:34.169 --> 00:01:37.322
+The kit walks you through them, one at a
+time.
+
+20
+00:01:39.022 --> 00:01:42.412
+It shows the link and copies what you need
+to paste.
+
+21
+00:01:42.712 --> 00:01:46.726
+Stop whenever you like: ./brain next picks
+up where you left off.
+
+22
+00:01:49.326 --> 00:01:53.772
+Step one: open Obsidian and choose Open
+folder as vault.
+
+23
+00:01:54.872 --> 00:01:57.422
+Pick the folder the kit just created.
+
+24
+00:01:58.522 --> 00:02:00.034
+This is your memory:
+
+25
+00:01:59.884 --> 00:02:05.824
+people, projects, meetings and decisions,
+written by your agents and readable by you.
+
+26
+00:02:07.124 --> 00:02:09.884
+Then start your agent in the vault and say:
+
+27
+00:02:09.734 --> 00:02:12.434
+note that I started my second brain today.
+
+28
+00:02:15.634 --> 00:02:20.272
+Next, LiberaMente. Create your account and
+sign in once.
+
+29
+00:02:20.572 --> 00:02:25.004
+The connector address is in the app, under
+Settings, AI agents.
+
+30
+00:02:24.854 --> 00:02:27.586
+The kit has already copied it for you.
+
+31
+00:02:28.486 --> 00:02:33.700
+In Claude, open Settings, Connectors, and
+choose Add custom connector.
+
+32
+00:02:35.000 --> 00:02:38.894
+Name it LiberaMente, paste the address, and
+click Add.
+
+33
+00:02:40.394 --> 00:02:46.717
+Then Connect, sign in, and choose Full
+access, so your agent can also update and
+complete tasks.
+
+34
+00:02:46.567 --> 00:02:48.968
+It never deletes anything for good.
+
+35
+00:02:50.468 --> 00:02:53.834
+Using Claude Code? Add it with one command.
+
+36
+00:02:55.934 --> 00:02:58.656
+Start a session and type /mcp.
+
+37
+00:02:58.506 --> 00:03:04.916
+Your browser opens, you sign in, and you're
+connected. No API key needed.
+
+38
+00:03:06.216 --> 00:03:10.498
+Try it: in a new session, ask it to capture
+a test task.
+
+39
+00:03:10.348 --> 00:03:13.302
+It shows up in your LiberaMente inbox.
+
+40
+00:03:16.502 --> 00:03:18.992
+Record meetings on your computer?
+
+41
+00:03:18.842 --> 00:03:22.892
+Install Wispr Flow, sign in, and turn on
+meeting notes.
+
+42
+00:03:23.992 --> 00:03:28.270
+In Claude's connectors, add Wispr Flow and
+sign in.
+
+43
+00:03:29.370 --> 00:03:34.307
+Record a two-minute test, then say: process
+my Wispr Flow meetings.
+
+44
+00:03:34.157 --> 00:03:38.880
+A clean note lands in the vault, and the
+tasks go to your inbox.
+
+45
+00:03:42.080 --> 00:03:47.270
+Using a Plaud recorder? Pair it in the Plaud
+app and check that a recording syncs.
+
+46
+00:03:48.170 --> 00:03:51.128
+Add the Plaud connector in Claude and sign
+in.
+
+47
+00:03:52.028 --> 00:03:57.902
+Record a short memo with one commitment,
+then say: process my Plaud recordings.
+
+48
+00:03:57.752 --> 00:03:59.786
+You get a note and a task.
+
+49
+00:04:02.986 --> 00:04:08.872
+Now the rhythm. In Claude Desktop or Cowork,
+create a new scheduled task.
+
+50
+00:04:09.972 --> 00:04:16.074
+Paste the morning prompt the kit copied for
+you, and set it to run every day at 7:30.
+
+51
+00:04:17.774 --> 00:04:20.228
+Do the same for the evening wrap-up.
+
+52
+00:04:21.328 --> 00:04:27.436
+Scheduled tasks run while the app is open
+and the computer is awake. Want one now?
+
+53
+00:04:27.286 --> 00:04:29.398
+Just say: morning briefing.
+
+54
+00:04:32.598 --> 00:04:36.864
+Want your second brain on your phone, even
+with the computer off?
+
+55
+00:04:36.714 --> 00:04:38.700
+Add the remote access module.
+
+56
+00:04:40.000 --> 00:04:46.078
+Put the vault in a private GitHub
+repository, and keep it in sync with the
+Obsidian Git plugin.
+
+57
+00:04:46.978 --> 00:04:52.312
+Deploy your own connector on Cloudflare, and
+add it to Claude as a custom connector.
+
+58
+00:04:53.212 --> 00:04:57.130
+It's the advanced part: the guide covers
+every step.
+
+59
+00:04:59.730 --> 00:05:00.553
+That's it.
+
+60
+00:05:00.403 --> 00:05:05.736
+./brain status shows what's done, and you
+can add or remove modules any time.
+
+61
+00:05:07.436 --> 00:05:09.506
+Your second brain is ready.
+

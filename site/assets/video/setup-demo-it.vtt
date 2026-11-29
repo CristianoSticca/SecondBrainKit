@@ -1,0 +1,300 @@
+WEBVTT
+
+1
+00:00:00.900 --> 00:00:04.410
+La tua AI dimentica. Il tuo second brain no.
+
+2
+00:00:05.510 --> 00:00:11.132
+In circa quindici minuti passi da un solo
+comando al tuo primo briefing del mattino.
+
+3
+00:00:11.432 --> 00:00:15.590
+Ti servono Node, Python, Obsidian e un
+account Claude.
+
+4
+00:00:17.190 --> 00:00:23.892
+Apri un terminale in una cartella vuota e
+lancia npx create-second-brain.
+
+5
+00:00:25.792 --> 00:00:31.198
+Vuoi provarlo prima senza installare niente?
+Lancia lo stesso comando dentro Docker.
+
+6
+00:00:31.498 --> 00:00:35.488
+Quando hai finito, cancelli il volume e
+sparisce tutto.
+
+7
+00:00:37.088 --> 00:00:42.638
+Cinque domande brevi. Dai un nome al tuo
+assistente, oppure lascialo vuoto.
+
+8
+00:00:44.338 --> 00:00:48.808
+Lingua e fuso orario li riconosce da solo:
+basta premere Invio.
+
+9
+00:00:49.108 --> 00:00:54.082
+Poi la cartella del vault: una nuova, o un
+vault Obsidian che usi già.
+
+10
+00:00:53.932 --> 00:00:56.218
+Il kit non cancella mai niente.
+
+11
+00:00:57.118 --> 00:01:00.809
+Dove vuoi i task? Il vault è l'inizio più
+semplice.
+
+12
+00:01:00.659 --> 00:01:05.044
+Noi scegliamo LiberaMente, un'app di task
+per web e telefono.
+
+13
+00:01:06.144 --> 00:01:10.014
+Cosa registri? Prendiamo Wispr Flow e Plaud.
+
+14
+00:01:10.914 --> 00:01:12.861
+Routine giornaliere: sì.
+
+15
+00:01:12.711 --> 00:01:17.352
+L'accesso dal telefono è avanzato, lo
+aggiungiamo alla fine.
+
+16
+00:01:18.252 --> 00:01:23.106
+Imposta gli orari dei briefing, controlla il
+riepilogo e conferma.
+
+17
+00:01:25.006 --> 00:01:29.540
+In pochi secondi vault e istruzioni per i
+tuoi agenti sono pronti.
+
+18
+00:01:29.390 --> 00:01:31.732
+Niente è uscito dal tuo computer.
+
+19
+00:01:34.532 --> 00:01:38.466
+Alcuni passi puoi farli solo tu, come
+accedere a un'app.
+
+20
+00:01:38.316 --> 00:01:40.898
+Il kit te li propone uno alla volta.
+
+21
+00:01:42.598 --> 00:01:45.916
+Ti mostra il link e copia quello che devi
+incollare.
+
+22
+00:01:46.216 --> 00:01:49.918
+Fermati quando vuoi: ./brain next riprende
+da dove eri.
+
+23
+00:01:52.518 --> 00:01:57.132
+Primo passo: apri Obsidian e scegli Apri
+cartella come vault.
+
+24
+00:01:58.232 --> 00:02:01.430
+Seleziona la cartella appena creata dal kit.
+
+25
+00:02:02.530 --> 00:02:04.522
+Questa è la tua memoria:
+
+26
+00:02:04.372 --> 00:02:10.816
+persone, progetti, meeting e decisioni,
+scritti dai tuoi agenti e leggibili da te.
+
+27
+00:02:12.116 --> 00:02:14.920
+Poi avvia il tuo agente nel vault e digli:
+
+28
+00:02:14.770 --> 00:02:17.954
+annota che oggi ho iniziato il mio second
+brain.
+
+29
+00:02:21.154 --> 00:02:25.432
+Poi LiberaMente. Crea il tuo account e
+accedi una volta.
+
+30
+00:02:25.732 --> 00:02:30.765
+L'indirizzo del connettore è nell'app, in
+Impostazioni, Agenti AI.
+
+31
+00:02:30.615 --> 00:02:33.058
+Il kit l'ha già copiato per te.
+
+32
+00:02:33.958 --> 00:02:40.348
+In Claude apri Impostazioni, Connettori, e
+scegli Aggiungi connettore personalizzato.
+
+33
+00:02:41.648 --> 00:02:45.902
+Chiamalo LiberaMente, incolla l'indirizzo e
+clicca Aggiungi.
+
+34
+00:02:47.402 --> 00:02:54.342
+Poi Connetti, accedi e scegli Accesso
+completo, così l'agente può anche aggiornare
+e completare i task.
+
+35
+00:02:54.192 --> 00:02:57.176
+Non cancella mai niente in modo definitivo.
+
+36
+00:02:58.676 --> 00:03:02.210
+Usi Claude Code? Aggiungilo con un comando.
+
+37
+00:03:04.310 --> 00:03:11.621
+Apri una sessione e scrivi /mcp. Si apre il
+browser, accedi, e sei collegato.
+
+38
+00:03:11.471 --> 00:03:13.388
+Nessuna chiave API.
+
+39
+00:03:14.688 --> 00:03:19.258
+Prova: in una nuova sessione chiedi di
+catturare un task di prova.
+
+40
+00:03:19.108 --> 00:03:21.870
+Compare nella tua inbox di LiberaMente.
+
+41
+00:03:25.070 --> 00:03:27.653
+Registri i meeting sul computer?
+
+42
+00:03:27.503 --> 00:03:31.988
+Installa Wispr Flow, accedi e attiva le note
+dei meeting.
+
+43
+00:03:33.088 --> 00:03:37.126
+Nei connettori di Claude aggiungi Wispr Flow
+e accedi.
+
+44
+00:03:38.226 --> 00:03:43.873
+Registra una prova di due minuti, poi chiedi
+di elaborare i meeting di Wispr Flow.
+
+45
+00:03:43.723 --> 00:03:48.096
+Nel vault arriva una nota ordinata, e i task
+vanno nella inbox.
+
+46
+00:03:51.296 --> 00:03:53.160
+Usi un registratore Plaud?
+
+47
+00:03:53.010 --> 00:03:57.974
+Abbinalo nell'app Plaud e controlla che una
+registrazione si sincronizzi.
+
+48
+00:03:58.874 --> 00:04:02.144
+Aggiungi il connettore Plaud in Claude e
+accedi.
+
+49
+00:04:03.044 --> 00:04:09.021
+Registra un memo breve con un impegno, poi
+chiedi di elaborare le registrazioni Plaud.
+
+50
+00:04:08.871 --> 00:04:10.850
+Ottieni una nota e un task.
+
+51
+00:04:14.050 --> 00:04:20.032
+Ora il ritmo. In Claude Desktop o Cowork
+crea una nuova attività pianificata.
+
+52
+00:04:21.132 --> 00:04:27.690
+Incolla il prompt del mattino che il kit ha
+copiato, e impostala ogni giorno alle 7:30.
+
+53
+00:04:29.390 --> 00:04:31.916
+Fai lo stesso per la chiusura serale.
+
+54
+00:04:33.016 --> 00:04:38.221
+Le attività pianificate girano quando l'app
+è aperta e il computer è acceso.
+
+55
+00:04:38.071 --> 00:04:41.614
+Ne vuoi uno subito? Chiedi il briefing del
+mattino.
+
+56
+00:04:44.814 --> 00:04:48.828
+Vuoi il second brain sul telefono, anche a
+computer spento?
+
+57
+00:04:48.678 --> 00:04:51.252
+Aggiungi il modulo di accesso remoto.
+
+58
+00:04:52.552 --> 00:04:59.158
+Metti il vault in un repository GitHub
+privato, e tienilo sincronizzato con il
+plugin Obsidian Git.
+
+59
+00:05:00.058 --> 00:05:06.544
+Pubblica il tuo connettore su Cloudflare, e
+aggiungilo a Claude come connettore
+personalizzato.
+
+60
+00:05:07.444 --> 00:05:11.074
+È la parte avanzata: la guida spiega ogni
+passo.
+
+61
+00:05:13.674 --> 00:05:14.225
+Fatto.
+
+62
+00:05:14.075 --> 00:05:20.304
+./brain status mostra cosa hai completato, e
+puoi aggiungere o togliere moduli quando
+vuoi.
+
+63
+00:05:22.004 --> 00:05:24.122
+Il tuo second brain è pronto.
+
