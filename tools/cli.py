@@ -63,15 +63,19 @@ class Asker:
 
     def __init__(self, answers: Optional[List[str]] = None):
         self.answers = list(answers) if answers is not None else None
+        self.ended = False  # True once input ran out: never treat that as a yes to writing files
 
     def raw(self, prompt: str) -> str:
         if self.answers is not None:
+            if not self.answers:
+                self.ended = True
             value = self.answers.pop(0) if self.answers else ""
             print(f"{prompt}{value}")
             return value
         try:
             value = input(prompt)
         except EOFError:
+            self.ended = True
             value = ""
         if not sys.stdin.isatty():
             print(value)  # keep piped answers readable in logs
@@ -150,6 +154,12 @@ def write_config(path: Path, data: dict) -> None:
     path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
+def write_temp_config(config: Path, data: dict) -> Path:
+    tmp = config.with_name(config.name + ".check")
+    write_config(tmp, data)
+    return tmp
+
+
 def install_now(config: Path, global_files: bool = False) -> kit.Build:
     cfg = kit.load_config(config)
     available = kit.load_modules()
@@ -182,8 +192,29 @@ def ask_settings(asker: Asker, mod: kit.Module, settings: Dict[str, str]) -> Non
     for key, what in mod.settings.items():
         if key in kit.ROUTINE_DEFAULTS:
             settings[key] = asker.text(what, settings.get(key, kit.ROUTINE_DEFAULTS[key]))
-        elif not settings.get(key):
-            settings[key] = asker.text(what, settings.get(key, ""))
+            continue
+        tries = 0
+        while not settings.get(key):
+            if tries == 3 or asker.ended:
+                raise kit.KitError(f"{mod.meta['name']} needs this to work: {what}. Nothing was changed.")
+            if tries:
+                say(yellow("This one is required."))
+            settings[key] = asker.text(what)
+            tries += 1
+
+
+def save_and_install(config: Path, data: dict, global_files: bool = False) -> kit.Build:
+    """Write the configuration only if it builds; otherwise put the previous one back."""
+    previous = config.read_text(encoding="utf-8") if config.exists() else None
+    write_config(config, data)
+    try:
+        return install_now(config, global_files)
+    except kit.KitError:
+        if previous is None:
+            config.unlink()
+        else:
+            config.write_text(previous, encoding="utf-8")
+        raise
 
 
 def with_requirements(mod_id: str, available: Dict[str, kit.Module]) -> List[str]:
@@ -269,12 +300,17 @@ def cmd_setup(asker: Asker, config: Path = CONFIG, install: bool = True) -> int:
     say(f"Modules    {', '.join(modules) or dim('none, just the core')}")
     global_files = asker.yes("Also make Claude Code and Codex read it in every project (adds a marked block to "
                              "~/.claude/CLAUDE.md and ~/.codex/AGENTS.md)?", False)
-    if not asker.yes("Create everything now?", True):
-        say("Nothing written.")
+    if not asker.yes("Create everything now?", True) or asker.ended:
+        say("Nothing written." + (" The answers ended before the last question." if asker.ended else ""))
         return 1
 
     data = {"assistant_name": name, "language": language, "timezone": timezone,
             "vault_path": str(vault), "modules": modules, "settings": settings}
+    check = write_temp_config(config, data)
+    try:
+        kit.build(kit.load_config(check), available)  # refuse before touching the vault if something is missing
+    finally:
+        check.unlink()
     write_config(config, data)
     print()
     say(f"{OK} Saved {config.name}")
@@ -320,8 +356,7 @@ def cmd_add(asker: Asker, mod_id: str, config: Path = CONFIG) -> int:
     for m in added:
         ask_settings(asker, available[m], settings)
     modules.extend(added)
-    write_config(config, data)
-    b = install_now(config)
+    b = save_and_install(config, data)
     for m in added:
         say(f"{OK} {available[m].meta['name']} is on")
     say(dim(f"Instructions updated (version {b.version}). Start a new agent session to use them."))
@@ -341,8 +376,7 @@ def cmd_remove(mod_id: str, config: Path = CONFIG) -> int:
         say(yellow(f"{mod_id} is needed by {', '.join(dependents)}. Remove those first."))
         return 1
     modules.remove(mod_id)
-    write_config(config, data)
-    b = install_now(config)
+    b = save_and_install(config, data)
     say(f"{OK} {available[mod_id].meta['name']} is off {dim('(version ' + b.version + ')')}")
     say(dim("Your notes stay where they are."))
     return 0
@@ -370,6 +404,7 @@ def cmd_status(config: Path = CONFIG) -> int:
     for mod in available.values():
         mark = OK if mod.id in cfg.modules else dim("○")
         say(f"{mark} {mod.id:<22} {dim(mod.meta.get('summary', ''))}")
+    next_steps(cfg.modules)
     print()
     return 0
 
