@@ -1,4 +1,5 @@
 kit.config.json
+kit.config.json.check
 generated/
 local/
 node_modules/
