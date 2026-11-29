@@ -484,5 +484,6 @@ footer { border-top: 2px solid var(--ink); color: var(--ink-soft); }
 @media (max-width: 440px) { .nav-links .btn-small { display: none; } }
 .tool-mark.logo { background: #fff; transform: none; }
 .tool-mark.logo img { width: 26px; height: 26px; display: block; }
+.tool-mark.wordmark img { width: 36px; height: auto; }
 .tool.featured .tool-mark.logo { background: #fff; border-color: #fff; }
 footer .tm { flex-basis: 100%; margin: 0; font-size: 0.78rem; color: var(--ink-soft); }
