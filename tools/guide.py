@@ -200,7 +200,7 @@ def show_copy(step: Step, ui, effects: Effects) -> None:
         return
     text = path.read_text(encoding="utf-8")
     lines = text.rstrip("\n").split("\n")
-    copied = effects.interactive and effects.to_clipboard(text)
+    copied = effects.interactive and effects.to_clipboard(text.rstrip("\n"))
     if len(lines) <= SHOW_INLINE_LINES:
         ui.say(ui.dim("Text to paste:"))
         for ln in lines:

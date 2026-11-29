@@ -77,7 +77,7 @@ Ogni modulo qui sotto ha qualche passo che puoi fare solo tu (un account, un con
 
 ### Task in LiberaMente
 
-`./brain add tasks-liberamente`, poi aggiungi il connettore LiberaMente al tuo agente. Da lì gli impegni presi in meeting e memo finiscono nell'Inbox di LiberaMente, e "cosa ho da fare?" legge LiberaMente in tempo reale.
+`./brain add tasks-liberamente`, poi aggiungi il connettore LiberaMente al tuo agente. È un connettore personalizzato: in Claude, Impostazioni > Connettori > Aggiungi connettore personalizzato con l'indirizzo `https://www.liberamente.app/api/mcp` (l'app LiberaMente lo mostra in Impostazioni > Agenti AI, con i passi per Claude Code, ChatGPT e Cursor). Scegli Accesso completo, così l'agente può anche completare i task. Da lì gli impegni presi in meeting e memo finiscono nell'Inbox di LiberaMente, e "cosa ho da fare?" legge LiberaMente in tempo reale.
 
 ### Meeting e memo vocali
 

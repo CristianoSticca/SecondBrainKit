@@ -75,7 +75,7 @@ Every module below has a few steps only you can do (an account, a connector, a s
 
 ### Tasks in LiberaMente
 
-`./brain add tasks-liberamente`, then add the LiberaMente connector to your agent. From now on commitments from meetings and memos go to your LiberaMente Inbox, and "what do I have to do?" reads LiberaMente live.
+`./brain add tasks-liberamente`, then add the LiberaMente connector to your agent. It is a custom connector: in Claude, Settings > Connectors > Add custom connector with the address `https://www.liberamente.app/api/mcp` (the LiberaMente app shows it in Settings > AI agents, with the steps for Claude Code, ChatGPT and Cursor). Choose Full access so the agent can also complete tasks. From now on commitments from meetings and memos go to your LiberaMente Inbox, and "what do I have to do?" reads LiberaMente live.
 
 ### Meetings and voice memos
 
