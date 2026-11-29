@@ -30,6 +30,23 @@ Rispondi alle domande. Per iniziare: un nome qualsiasi o nessuno, una cartella n
 
 Le domande del setup sono in inglese; la lingua delle risposte e delle note è quella che scegli tu (per esempio `Italian`).
 
+### Prova prima in Docker
+
+Vuoi provare il setup senza installare niente sul computer? Con [Docker Desktop](https://www.docker.com/products/docker-desktop/) aperto, lancia:
+
+```sh
+docker run -it --rm -v sbk-test:/root -w /root node:22 npx -y create-second-brain
+```
+
+L'immagine `node:22` ha già Node.js e Python. Il kit e il vault (`/root/SecondBrain`) stanno in un volume Docker chiamato `sbk-test`, quindi sul computer non viene scritto niente. Dentro il container i link vengono mostrati invece che aperti, e non ci sono Obsidian né Claude Desktop: è una prova della CLI e dei passi guidati. Per riprendere più tardi, o provare un altro comando:
+
+```sh
+docker run -it --rm -v sbk-test:/root -w /root/second-brain-kit node:22 ./brain next
+docker run -it --rm -v sbk-test:/root -w /root/second-brain-kit node:22 ./brain add tasks-liberamente
+```
+
+Per vedere il vault in Obsidian sul computer, aggiungi `-v "$HOME/sbk-vault:/root/SecondBrain"` al primo comando: il vault viene scritto nella cartella `sbk-vault` della tua home. Quando hai finito, `docker volume rm sbk-test` cancella tutto.
+
 ### 2. I passi che puoi fare solo tu
 
 Alcune cose il kit non può farle al posto tuo: aprire il vault in Obsidian, accedere a un connettore, creare un'attività programmata. Alla fine del setup la CLI te le elenca e si offre di accompagnarti, un passo alla volta:

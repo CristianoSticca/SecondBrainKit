@@ -28,6 +28,23 @@ cd SecondBrainKit
 
 Answer the questions. For a first run: any name or none, a new folder for the vault, tasks "In the vault", no recordings, routines optional. The command creates the vault, writes `_kit/INSTRUCTIONS.md` inside it, plus `CLAUDE.md` and `AGENTS.md` pointers so agents find the instructions on their own.
 
+### Try it in Docker first
+
+Want to try the setup without installing anything on your computer? With [Docker Desktop](https://www.docker.com/products/docker-desktop/) open, run:
+
+```sh
+docker run -it --rm -v sbk-test:/root -w /root node:22 npx -y create-second-brain
+```
+
+The `node:22` image already has Node.js and Python. The kit and the vault (`/root/SecondBrain`) live in a Docker volume called `sbk-test`, so nothing is written on your computer. Inside the container the links are shown instead of opened, and there is no Obsidian or Claude Desktop: it is a test of the CLI and of the guided steps. Pick up again later, or try another command:
+
+```sh
+docker run -it --rm -v sbk-test:/root -w /root/second-brain-kit node:22 ./brain next
+docker run -it --rm -v sbk-test:/root -w /root/second-brain-kit node:22 ./brain add tasks-liberamente
+```
+
+To see the vault in Obsidian on your computer, add `-v "$HOME/sbk-vault:/root/SecondBrain"` to the first command: the vault is then written to the `sbk-vault` folder in your home. When you are done, `docker volume rm sbk-test` deletes everything.
+
 ### 2. Do the steps only you can do
 
 Some things the kit cannot do for you: opening the vault in Obsidian, signing in to a connector, creating a scheduled task. At the end of the setup the CLI lists them and offers to walk you through them, one at a time:
