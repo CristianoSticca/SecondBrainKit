@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Instrument+Sans:wght@400;500;600&family=Caveat:wght@600&family=JetBrains+Mono:wght@400;600&display=swap">
-<link rel="stylesheet" href="../assets/site.css?v=2">
+<link rel="stylesheet" href="../assets/site.css?v=3">
 <link rel="alternate" hreflang="en" href="https://cristianosticca.github.io/SecondBrainKit/">
 <link rel="alternate" hreflang="it" href="https://cristianosticca.github.io/SecondBrainKit/it/">
 <link rel="alternate" hreflang="x-default" href="https://cristianosticca.github.io/SecondBrainKit/">
@@ -72,22 +72,26 @@
       </div>
       <div class="demo-grid" data-demo>
         <div class="video-frame">
-          <div class="video-soon"><span class="play" aria-hidden="true"></span><b>Tutta la configurazione in video</b><small>in arrivo</small></div>
+          <video controls preload="metadata" playsinline poster="../assets/video/setup-demo-it-poster.jpg" aria-label="Video dimostrativo della configurazione">
+            <source src="../assets/video/setup-demo-it.mp4" type="video/mp4">
+            <track kind="subtitles" src="../assets/video/setup-demo-it.vtt" srclang="it" label="Italiano">
+            <track kind="chapters" src="../assets/video/setup-demo-it-chapters.vtt" srclang="it" default>
+          </video>
         </div>
         <div class="chapters-box">
           <h3>Capitoli</h3>
           <ol class="chapters">
-            <li><button type="button" data-t="" disabled><span>Introduzione</span><time></time></button></li>
-            <li><button type="button" data-t="" disabled><span>Installazione</span><time></time></button></li>
-            <li><button type="button" data-t="" disabled><span>Il wizard</span><time></time></button></li>
-            <li><button type="button" data-t="" disabled><span>I passi guidati</span><time></time></button></li>
-            <li><button type="button" data-t="" disabled><span>Obsidian</span><time></time></button></li>
-            <li><button type="button" data-t="" disabled><span>LiberaMente</span><time></time></button></li>
-            <li><button type="button" data-t="" disabled><span>Wispr Flow</span><time></time></button></li>
-            <li><button type="button" data-t="" disabled><span>Plaud</span><time></time></button></li>
-            <li><button type="button" data-t="" disabled><span>Routine</span><time></time></button></li>
-            <li><button type="button" data-t="" disabled><span>Dal telefono</span><time></time></button></li>
-            <li><button type="button" data-t="" disabled><span>Fatto</span><time></time></button></li>
+            <li><button type="button" data-t="0.0" disabled><span>Intro</span><time>0:00</time></button></li>
+            <li><button type="button" data-t="15.89" disabled><span>Installa</span><time>0:15</time></button></li>
+            <li><button type="button" data-t="35.79" disabled><span>Il wizard</span><time>0:35</time></button></li>
+            <li><button type="button" data-t="93.23" disabled><span>Passi guidati</span><time>1:33</time></button></li>
+            <li><button type="button" data-t="111.22" disabled><span>Obsidian</span><time>1:51</time></button></li>
+            <li><button type="button" data-t="139.85" disabled><span>LiberaMente</span><time>2:19</time></button></li>
+            <li><button type="button" data-t="203.77" disabled><span>Wispr Flow</span><time>3:23</time></button></li>
+            <li><button type="button" data-t="230.0" disabled><span>Plaud</span><time>3:50</time></button></li>
+            <li><button type="button" data-t="252.75" disabled><span>Routine</span><time>4:12</time></button></li>
+            <li><button type="button" data-t="283.51" disabled><span>Dal telefono</span><time>4:43</time></button></li>
+            <li><button type="button" data-t="312.37" disabled><span>Fatto</span><time>5:12</time></button></li>
           </ol>
         </div>
       </div>
@@ -307,6 +311,6 @@
   </div>
 </footer>
 
-<script src="../assets/site.js?v=2"></script>
+<script src="../assets/site.js?v=3"></script>
 </body>
 </html>
