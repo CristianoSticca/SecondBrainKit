@@ -452,3 +452,4 @@ footer { border-top: 2px solid var(--ink); color: var(--ink-soft); }
 .how-exhibit { max-width: 46rem; }
 .mods .cli { display: block; align-content: center; }
 .brand { white-space: nowrap; }
+.hero h1, .final h2 { letter-spacing: -0.015em; word-spacing: 0.06em; }
