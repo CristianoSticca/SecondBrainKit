@@ -33,3 +33,23 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run typecheck
+
+  package:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/create-second-brain
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - run: npm test
+      - name: Pack and run the real package
+        run: |
+          npm pack
+          printf 'Nova\n\n\n%s\n1\n\nn\nn\nn\nn\ny\n' "$RUNNER_TEMP/vault" | npx --yes ./create-second-brain-*.tgz "$RUNNER_TEMP/kit"
+          test -f "$RUNNER_TEMP/vault/_kit/INSTRUCTIONS.md"

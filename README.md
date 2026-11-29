@@ -5,12 +5,18 @@
 It is plug and play: a small core you can set up in a few minutes, plus optional modules you switch on one at a time.
 
 ```sh
+npx create-second-brain
+```
+
+That copies the kit into `./second-brain-kit` and starts the setup. It needs Node.js 18+ (for `npx`) and Python 3.9+. Without Node, clone the repository instead:
+
+```sh
 git clone https://github.com/CristianoSticca/SecondBrainKit.git
 cd SecondBrainKit
 ./brain setup
 ```
 
-`./brain setup` asks five groups of questions (name, vault, tasks, recordings, routines), creates the vault, installs the instructions for your agents and tells you exactly what is left to do by hand. Prefer chatting? Open the folder with your agent and say "set up my second brain following SETUP.md".
+The setup asks five groups of questions (name, vault, tasks, recordings, routines), creates the vault, installs the instructions for your agents and tells you exactly what is left to do by hand. Prefer chatting? Open the folder with your agent and say "set up my second brain following SETUP.md".
 
 ## Why
 
@@ -57,10 +63,14 @@ A module is a folder with a `module.json`, an `instructions.md` that joins the a
 
 ## Requirements
 
-- Python 3.9 or newer, nothing else. On macOS, `xcode-select --install` provides it; on Windows use WSL or python.org.
+- Python 3.9 or newer, nothing else (plus Node.js 18+ only if you install with `npx`). On macOS, `xcode-select --install` provides it; on Windows use WSL or python.org.
 - [Obsidian](https://obsidian.md) to browse the vault (optional but recommended).
 - An agent that can read and write files in the vault: Claude Code, Claude Desktop or Cowork with folder access, Codex, Cursor.
 - Each module lists its own needs (an account, a connector, a device).
+
+## Updating
+
+Run the same command on the kit folder: `npx create-second-brain second-brain-kit` (or `git pull` in a clone). Kit files are replaced; your `kit.config.json`, your vault and any module you wrote stay, and the instructions in the vault are reinstalled.
 
 ## Guide
 
