@@ -18,6 +18,8 @@ cd SecondBrainKit
 
 The setup asks five groups of questions (name, vault, tasks, recordings, routines), creates the vault and installs the instructions for your agents. Then it walks you through what only you can do (opening the vault in Obsidian, signing in to connectors, creating scheduled tasks) one step at a time: it opens the right page, copies the text to paste, and waits for you. Stop whenever you like and pick up later with `./brain next`. Prefer chatting? Open the folder with your agent and say "set up my second brain following SETUP.md".
 
+To try it first without installing anything, run it in Docker: see [Try it in Docker first](guide/en/README.md#try-it-in-docker-first).
+
 ## Why
 
 Every AI session starts from scratch. You explain your projects, your team and last week's decisions again and again, while the context sits scattered across chats, mail, meeting notes and your head. Second Brain Kit gives your agents one place to look and clear rules for what to save, so the context compounds instead of evaporating.
