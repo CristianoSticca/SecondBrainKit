@@ -8,7 +8,7 @@
 <meta name="description" content="A memory your AI agents read and keep up to date. Plain Markdown, plug-and-play modules, private by design.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Instrument+Sans:wght@400;500;600&family=Caveat:wght@600&family=JetBrains+Mono:wght@400;600&display=swap">
 <link rel="stylesheet" href="assets/site.css">
 <link rel="alternate" hreflang="en" href="https://cristianosticca.github.io/SecondBrainKit/">
 <link rel="alternate" hreflang="it" href="https://cristianosticca.github.io/SecondBrainKit/it/">
@@ -27,6 +27,7 @@
       Second Brain Kit
     </a>
     <nav class="nav-links" aria-label="Sections">
+      <a class="opt" href="#demo">Demo</a>
       <a class="opt" href="#why">Why</a>
       <a class="opt" href="#how">How it works</a>
       <a class="opt" href="#modules">Modules</a>
@@ -50,36 +51,45 @@
           <a class="btn btn-ghost" href="#how">See how it works</a>
         </div>
         <div class="install">
-          <code id="install-cmd"><span class="prompt">$ </span>git clone https://github.com/CristianoSticca/SecondBrainKit.git &amp;&amp; cd SecondBrainKit &amp;&amp; ./brain setup</code>
+          <code id="install-cmd"><span class="prompt">$ </span>npx create-second-brain</code>
           <button class="copy" id="copy-btn" type="button" data-done="Copied" data-fallback="Press Ctrl+C">Copy</button>
         </div>
       </div>
 
-      <div class="exhibit" aria-label="Example: the setup in a terminal, and a note an agent wrote">
-        <div class="terminal">
-          <div class="term-bar"><i></i><i></i><i></i></div>
-<pre><span class="d">$</span> ./brain setup
+      <div class="sheet" role="img" aria-label="A vault drawn as a graph: notes as small rings, the main ones filled, joined by thin lines, turning slowly.">
+        <canvas data-sketch></canvas>
+        <span class="tag t1" aria-hidden="true">people</span><span class="tag t2" aria-hidden="true">meetings</span><span class="tag t3" aria-hidden="true">decisions ↘</span><span class="tag t4" aria-hidden="true">projects</span>
+      </div>
+    </div>
+  </section>
 
-<span class="k">[1/5] Your assistant</span>
-  <span class="c">›</span> Name <span class="d">[none]</span>: Nova
-  <span class="c">›</span> Language: English  <span class="d">·</span> Time zone: Europe/Rome
-<span class="k">[3/5] Tasks</span>
-  <span class="c">›</span> In LiberaMente
-<span class="k">[4/5] Meetings and voice</span>
-  <span class="c">›</span> Wispr Flow, Plaud
-
-  <span class="g">✓</span> Vault ready at ~/SecondBrain
-  <span class="g">✓</span> Instructions installed <span class="d">(version 7c22a6fd)</span>
-  <span class="g">✓</span> 5 modules on <span class="d">· 3 steps left to do by hand</span></pre>
+  <section class="demo" id="demo">
+    <div class="wrap">
+      <div class="demo-head">
+        <div class="margin-label">Demo</div>
+        <h2>Watch it set up, <span class="hl">step by step.</span></h2>
+        <p class="lede">From the first command to Obsidian, LiberaMente, Wispr Flow, Plaud, the routines and your phone, in one take. Jump to the tool you need.</p>
+      </div>
+      <div class="demo-grid" data-demo>
+        <div class="video-frame">
+          <div class="video-soon"><span class="play" aria-hidden="true"></span><b>The full setup on video</b><small>coming soon</small></div>
         </div>
-        <article class="note" aria-label="A meeting note written by an agent">
-          <div class="note-path">wiki/meetings/2026-03-12 - Pricing review.md</div>
-          <div class="note-fm"><b>type:</b> meeting · <b>recorded-with:</b> plaud<br><b>attendees:</b> [[Anna Rossi]], [[Luca Bianchi]]<br><b>ai-first:</b> true</div>
-          <h4>For future agent</h4>
-          <p>The team chose annual-only pricing for the launch. <span class="hl">Anna owns the new pricing page, due Friday.</span></p>
-          <h4>Decisions</h4>
-          <p>Drop the monthly plan until Q3.</p>
-        </article>
+        <div class="chapters-box">
+          <h3>Chapters</h3>
+          <ol class="chapters">
+            <li><button type="button" data-t="" disabled><span>Intro</span><time></time></button></li>
+            <li><button type="button" data-t="" disabled><span>Install</span><time></time></button></li>
+            <li><button type="button" data-t="" disabled><span>The wizard</span><time></time></button></li>
+            <li><button type="button" data-t="" disabled><span>Guided steps</span><time></time></button></li>
+            <li><button type="button" data-t="" disabled><span>Obsidian</span><time></time></button></li>
+            <li><button type="button" data-t="" disabled><span>LiberaMente</span><time></time></button></li>
+            <li><button type="button" data-t="" disabled><span>Wispr Flow</span><time></time></button></li>
+            <li><button type="button" data-t="" disabled><span>Plaud</span><time></time></button></li>
+            <li><button type="button" data-t="" disabled><span>Routines</span><time></time></button></li>
+            <li><button type="button" data-t="" disabled><span>From your phone</span><time></time></button></li>
+            <li><button type="button" data-t="" disabled><span>Done</span><time></time></button></li>
+          </ol>
+        </div>
       </div>
     </div>
   </section>
@@ -142,10 +152,36 @@
       <div class="section-body">
         <h2>Three steps, then it runs on its own.</h2>
         <div class="steps">
-          <div class="step"><h3>Set up</h3><p>Run <code>./brain setup</code>. Pick a name for your assistant, or none, a folder for the vault and the modules you want. Prefer chatting? Ask your agent to follow <code>SETUP.md</code>.</p></div>
+          <div class="step"><h3>Set up</h3><p>Run <code>npx create-second-brain</code>. Pick a name for your assistant, or none, a folder for the vault and the modules you want. Prefer chatting? Ask your agent to follow <code>SETUP.md</code>.</p></div>
           <div class="step"><h3>Work normally</h3><p>Talk to Claude, Codex or Cursor as usual. They read one instruction file in the vault and know where to look and what to save.</p></div>
           <div class="step"><h3>Let it compound</h3><p>Meetings become notes, commitments become tasks, every morning starts with a briefing. The longer you use it, the less you explain.</p></div>
         </div>
+        <div class="exhibit how-exhibit" aria-label="Example: the setup in a terminal, and a note an agent wrote">
+        <div class="terminal">
+          <div class="term-bar"><i></i><i></i><i></i></div>
+<pre><span class="d">$</span> npx create-second-brain
+
+<span class="k">[1/5] Your assistant</span>
+  <span class="c">›</span> Name <span class="d">[none]</span>: Nova
+  <span class="c">›</span> Language: English  <span class="d">·</span> Time zone: Europe/Rome
+<span class="k">[3/5] Tasks</span>
+  <span class="c">›</span> In LiberaMente
+<span class="k">[4/5] Meetings and voice</span>
+  <span class="c">›</span> Wispr Flow, Plaud
+
+  <span class="g">✓</span> Vault ready at ~/SecondBrain
+  <span class="g">✓</span> Instructions installed <span class="d">(version 7c22a6fd)</span>
+  <span class="g">✓</span> 5 modules on <span class="d">· 3 steps left to do by hand</span></pre>
+        </div>
+        <article class="note" aria-label="A meeting note written by an agent">
+          <div class="note-path">wiki/meetings/2026-03-12 - Pricing review.md</div>
+          <div class="note-fm"><b>type:</b> meeting · <b>recorded-with:</b> plaud<br><b>attendees:</b> [[Anna Rossi]], [[Luca Bianchi]]<br><b>ai-first:</b> true</div>
+          <h4>For future agent</h4>
+          <p>The team chose annual-only pricing for the launch. <span class="hl">Anna owns the new pricing page, due Friday.</span></p>
+          <h4>Decisions</h4>
+          <p>Drop the monthly plan until Q3.</p>
+        </article>
+      </div>
         <div class="stack" role="img" aria-label="Architecture: agents read one instruction file from the core, which includes only the modules you switched on">
           <div class="layer layer-agents"><b>Your agents</b><span>Claude Code · Claude Desktop and Cowork · Codex · Cursor</span></div>
           <div class="flow-note">↓ read one generated instruction file</div>
