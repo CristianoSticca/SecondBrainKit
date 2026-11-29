@@ -30,16 +30,35 @@ Rispondi alle domande. Per iniziare: un nome qualsiasi o nessuno, una cartella n
 
 Le domande del setup sono in inglese; la lingua delle risposte e delle note è quella che scegli tu (per esempio `Italian`).
 
-### 2. Apri il vault
+### 2. I passi che puoi fare solo tu
+
+Alcune cose il kit non può farle al posto tuo: aprire il vault in Obsidian, accedere a un connettore, creare un'attività programmata. Alla fine del setup la CLI te le elenca e si offre di accompagnarti, un passo alla volta:
+
+```
+[4/11] Connect Plaud to your agent  Plaud recorder
+  Claude: Settings > Connectors, add Plaud and sign in with your Plaud account.
+  Link: https://claude.ai/settings/connectors
+  › Open it now? [Y/n]:
+  › Enter when done, s to skip, q to stop:
+```
+
+- **Link:** apre la pagina giusta nel browser.
+- **Text to paste** (per esempio il prompt di un'attività programmata): te lo mostra e lo copia negli appunti.
+- **Say:** una frase da provare in una nuova sessione dell'agente, per verificare che il passo funzioni.
+- **Invio** segna il passo come fatto, **s** lo salta per ora, **q** si ferma. Il kit ricorda cosa hai fatto (in `local/guide.json`).
+
+Riprendi da dove eri con `./brain next`. `./brain next --all` mostra di nuovo tutti i passi, e `./brain status` li elenca con una ✓ accanto a quelli fatti. Quando aggiungi un modulo con `./brain add`, la CLI ti propone subito i suoi passi.
+
+### 3. Apri il vault
 
 Aprilo in Obsidian ("Apri cartella come vault"). Trovi `Inbox`, `wiki` (persone, progetti, meeting, giorni, concetti, log), `Logs` e `Bases`. Due note d'esempio mostrano il formato: cancellale quando hai quelle vere.
 
-### 3. Collega l'agente
+### 4. Collega l'agente
 
 - **Claude Code, Codex, Cursor:** avvia una sessione nella cartella del vault. Per averlo in ogni progetto: `python3 tools/kit.py install --global` (aggiunge un blocco marcato a `~/.claude/CLAUDE.md` e `~/.codex/AGENTS.md`).
 - **Claude Desktop o Cowork:** dai accesso alla cartella del vault e incolla una volta `generated/claude-account.txt` nelle preferenze personali.
 
-### 4. Usalo
+### 5. Usalo
 
 Parla normalmente. Frasi utili:
 
@@ -53,6 +72,8 @@ Alla fine di un lavoro significativo l'agente ti dice in una riga cosa ha salvat
 ---
 
 ## Intermedio
+
+Ogni modulo qui sotto ha qualche passo che puoi fare solo tu (un account, un connettore, un'attività programmata). `./brain add` si offre di accompagnarti, e `./brain next` li riprende quando vuoi.
 
 ### Task in LiberaMente
 

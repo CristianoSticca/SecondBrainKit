@@ -15,8 +15,26 @@
     "google_context_dir": "Local folder where Google Drive for desktop syncs the snapshot folder"
   },
   "data_leaves_your_machine": "Nothing new: snapshots stay in your Google Drive and your computer. Mail bodies are never copied; excerpts are off by default.",
-  "next_steps": [
-    "Install modules/google-context/ContextSnapshot.gs in each Google account and run setup",
-    "Make sure Google Drive for desktop syncs the SecondBrain-Context folder"
+  "guide": [
+    {
+      "id": "script",
+      "title": "Install the context snapshot script",
+      "how": [
+        "Open script.google.com with each Google account you want in the briefings (for example work and personal) and create a new project.",
+        "Paste the script (copied below), save, choose the setup function and press Run; authorize it.",
+        "It writes a snapshot at 07:00 and 17:00 in the SecondBrain-Context folder of that Drive."
+      ],
+      "open": "https://script.google.com",
+      "copy": "modules/google-context/ContextSnapshot.gs"
+    },
+    {
+      "id": "drive",
+      "title": "Sync the snapshot folder to this computer",
+      "how": [
+        "In Google Drive for desktop, make sure SecondBrain-Context is synced.",
+        "Its local folder must match: {{google_context_dir}}"
+      ],
+      "open": "https://www.google.com/drive/download/"
+    }
   ]
 }

@@ -10,7 +10,14 @@
   ],
   "needs": [],
   "data_leaves_your_machine": "Nothing beyond what your agent already sends to its model provider.",
-  "next_steps": [
-    "Nothing else to do: ask your agent \"what do I have to do?\""
+  "guide": [
+    {
+      "id": "try",
+      "title": "Ask for your tasks",
+      "how": [
+        "Your tasks are notes in wiki/tasks, with a view in Bases/Tasks.base. Nothing to set up."
+      ],
+      "try": "what do I have to do?"
+    }
   ]
 }

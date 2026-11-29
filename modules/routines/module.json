@@ -14,8 +14,32 @@
     "evening_time": "When the evening wrap-up runs, for example 18:30"
   },
   "data_leaves_your_machine": "Nothing new. The routines read the sources of your other modules and your agent's connectors.",
-  "next_steps": [
-    "Create two scheduled tasks in Claude Desktop or Cowork with the text in generated/routine-morning.txt and generated/routine-evening.txt",
-    "Try it now: \"morning briefing\""
+  "guide": [
+    {
+      "id": "morning",
+      "title": "Schedule the morning briefing",
+      "how": [
+        "In Claude Desktop or Cowork, create a new scheduled task.",
+        "Paste the text below as its prompt and set it to run every day at {{morning_time}}.",
+        "Scheduled tasks run while the app is open and the computer is awake."
+      ],
+      "copy": "generated/routine-morning.txt"
+    },
+    {
+      "id": "evening",
+      "title": "Schedule the evening wrap-up",
+      "how": [
+        "Create a second scheduled task with the text below, every day at {{evening_time}}."
+      ],
+      "copy": "generated/routine-evening.txt"
+    },
+    {
+      "id": "try",
+      "title": "Try a briefing now",
+      "how": [
+        "Say the sentence below in a new agent session in the vault."
+      ],
+      "try": "morning briefing"
+    }
   ]
 }

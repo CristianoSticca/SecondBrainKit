@@ -12,9 +12,31 @@
     "Node.js to deploy"
   ],
   "data_leaves_your_machine": "The vault is read from your private GitHub repository by a Worker in your own Cloudflare account. A search index is cached in your Cloudflare KV.",
-  "next_steps": [
-    "Put the vault in a private GitHub repository with the Obsidian Git plugin",
-    "Deploy the connector: modules/remote-access/connector/README.md",
-    "Add it to Claude as a custom connector: <worker-url>/mcp"
+  "guide": [
+    {
+      "id": "repo",
+      "title": "Put the vault in a private GitHub repository",
+      "how": [
+        "Create a private repository, push the vault to it, and install the Obsidian Git community plugin with automatic sync (every 5 minutes is a good start)."
+      ],
+      "open": "https://github.com/new"
+    },
+    {
+      "id": "deploy",
+      "title": "Deploy your connector",
+      "how": [
+        "Follow modules/remote-access/connector/README.md: a Cloudflare Worker in your own account, connected to that repository."
+      ],
+      "open": "https://github.com/CristianoSticca/SecondBrainKit/blob/main/modules/remote-access/connector/README.md"
+    },
+    {
+      "id": "connector",
+      "title": "Add it to Claude",
+      "how": [
+        "Claude: Settings > Connectors > Add custom connector, with the address <your-worker-url>/mcp.",
+        "Then, from your phone, ask for something you know is in the vault."
+      ],
+      "open": "https://claude.ai/settings/connectors"
+    }
   ]
 }

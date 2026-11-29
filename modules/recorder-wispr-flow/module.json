@@ -13,9 +13,31 @@
     "The Wispr Flow MCP connector added to your agent"
   ],
   "data_leaves_your_machine": "Recordings and transcripts are stored by Wispr Flow under its own terms; the agent reads them through the connector.",
-  "next_steps": [
-    "Turn on the Wispr Flow meeting recorder",
-    "Add the Wispr Flow connector to your agent",
-    "Test it: \"process my Wispr Flow meetings\""
+  "guide": [
+    {
+      "id": "app",
+      "title": "Turn on Wispr Flow meeting notes",
+      "how": [
+        "Install Wispr Flow on your computer and sign in.",
+        "Turn on its meeting recorder for the calls and meetings you want to keep."
+      ],
+      "open": "https://wisprflow.ai"
+    },
+    {
+      "id": "connector",
+      "title": "Connect Wispr Flow to your agent",
+      "how": [
+        "Claude: Settings > Connectors, add Wispr Flow and sign in with your Wispr Flow account."
+      ],
+      "open": "https://claude.ai/settings/connectors"
+    },
+    {
+      "id": "try",
+      "title": "Process a test meeting",
+      "how": [
+        "Record a two-minute test meeting, wait for its notes in Wispr Flow, then say the sentence below in a new agent session in the vault."
+      ],
+      "try": "process my Wispr Flow meetings"
+    }
   ]
 }

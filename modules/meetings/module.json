@@ -10,7 +10,13 @@
     "At least one recorder module: recorder-google-meet, recorder-wispr-flow or recorder-plaud"
   ],
   "data_leaves_your_machine": "Nothing by itself. Each recorder module states its own data flow.",
-  "next_steps": [
-    "Enable at least one recorder: ./brain add recorder-plaud (or recorder-wispr-flow, recorder-google-meet)"
+  "guide": [
+    {
+      "id": "recorder",
+      "title": "Turn on a recorder",
+      "how": [
+        "Meeting notes need at least one source. Run one of: ./brain add recorder-plaud, ./brain add recorder-wispr-flow, ./brain add recorder-google-meet"
+      ]
+    }
   ]
 }
