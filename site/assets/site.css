@@ -453,3 +453,37 @@ footer { border-top: 2px solid var(--ink); color: var(--ink-soft); }
 .mods .cli { display: block; align-content: center; }
 .brand { white-space: nowrap; }
 .hero h1, .final h2 { letter-spacing: -0.015em; word-spacing: 0.06em; }
+
+/* tools: the services the kit connects to, each with a hand-drawn monogram and a link to its official site */
+.tools { display: grid; gap: 2rem; }
+.tool-group h3 { font: 600 1.45rem/1 var(--hand); color: var(--cobalt); margin-bottom: 0.8rem; transform: rotate(-1.5deg); transform-origin: left; }
+.tool-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 1rem; }
+.tool {
+  display: grid; grid-template-columns: 3rem minmax(0, 1fr); grid-template-rows: auto auto; gap: 0.2rem 0.9rem; align-items: start;
+  padding: 1rem 1.1rem; background: var(--sheet); border: 2px solid var(--ink); border-radius: 4px; box-shadow: 4px 4px 0 var(--ink);
+  text-decoration: none; color: var(--ink); transition: transform .15s ease, box-shadow .15s ease;
+}
+.tool:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+.tool-mark {
+  grid-row: 1 / span 2; width: 3rem; height: 3rem; border-radius: 50%; border: 2px solid var(--ink); display: grid; place-items: center;
+  font: 700 1.05rem/1 var(--display); background: var(--paper); transform: rotate(-4deg);
+}
+.tool-body { display: grid; gap: 0.25rem; min-width: 0; }
+.tool-body b { font: 700 1.15rem/1.2 var(--display); }
+.tool-tag { justify-self: start; font: 600 0.66rem/1 var(--mono); text-transform: uppercase; letter-spacing: 0.08em; padding: 0.3rem 0.45rem; border: 1.5px solid var(--ink-soft); border-radius: 999px; color: var(--ink-soft); }
+.tool-tag.t-rec, .tool-tag.t-feat { border-color: var(--ok); color: var(--ok); }
+.tool-tag.t-adv { border-color: var(--cobalt); color: var(--cobalt); }
+.tool-desc { color: var(--ink-soft); font-size: 0.93rem; line-height: 1.45; }
+.tool-go { grid-column: 2; font: 600 1.15rem/1 var(--hand); color: var(--cobalt); margin-top: 0.35rem; }
+.tool.featured { background: var(--ink); color: var(--paper); box-shadow: 5px 5px 0 var(--cobalt); }
+.tool.featured .tool-mark { background: var(--marker); color: var(--ink); border-color: var(--marker); }
+.tool.featured .tool-desc { color: color-mix(in srgb, var(--paper) 75%, transparent); }
+.tool.featured .tool-tag { border-color: var(--marker); color: var(--marker); }
+.tool.featured .tool-go { color: var(--marker); }
+@media (prefers-reduced-motion: reduce) { .tool { transition: none; } }
+@media (max-width: 440px) { .nav-links .btn-small { display: none; } }
+.tool-mark.logo { background: #fff; transform: none; }
+.tool-mark.logo img { width: 26px; height: 26px; display: block; }
+.tool-mark.wordmark img { width: 36px; height: auto; }
+.tool.featured .tool-mark.logo { background: #fff; border-color: #fff; }
+footer .tm { flex-basis: 100%; margin: 0; font-size: 0.78rem; color: var(--ink-soft); }
