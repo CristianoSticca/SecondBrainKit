@@ -15,6 +15,12 @@ Tre livelli. Ognuno funziona da solo: fermati dove il second brain ti è già ut
 ### 1. Installa
 
 ```sh
+npx create-second-brain
+```
+
+Copia il kit in `./second-brain-kit` e lancia il setup (servono Node.js 18+ e Python 3.9+). I comandi successivi si danno da quella cartella: `cd second-brain-kit`, poi `./brain status`. Senza Node:
+
+```sh
 git clone https://github.com/CristianoSticca/SecondBrainKit.git
 cd SecondBrainKit
 ./brain setup

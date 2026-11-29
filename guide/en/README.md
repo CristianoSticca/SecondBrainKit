@@ -15,6 +15,12 @@ Three levels. Each one works on its own: stop wherever the second brain already 
 ### 1. Install
 
 ```sh
+npx create-second-brain
+```
+
+This copies the kit into `./second-brain-kit` and starts the setup (Node.js 18+ and Python 3.9+). Later commands run from that folder: `cd second-brain-kit`, then `./brain status`. Without Node:
+
+```sh
 git clone https://github.com/CristianoSticca/SecondBrainKit.git
 cd SecondBrainKit
 ./brain setup
