@@ -1,0 +1,93 @@
+# Guide
+
+Three levels. Each one works on its own: stop wherever the second brain already pays off.
+
+| Level | You get | You need | Time (estimate) |
+| --- | --- | --- | --- |
+| [Base](#base) | A vault your agents read and write on their own; tasks in the vault | Obsidian, one agent | 15 minutes |
+| [Intermediate](#intermediate) | Meetings and voice memos become notes and tasks; morning and evening briefings; tasks in LiberaMente | A recorder or Google Meet, connectors, scheduled tasks | 1 hour |
+| [Advanced](#advanced) | Your vault from the phone with the computer off; several agents with the same rules | GitHub and Cloudflare accounts | Half a day |
+
+---
+
+## Base
+
+### 1. Install
+
+```sh
+git clone https://github.com/CristianoSticca/SecondBrainKit.git
+cd SecondBrainKit
+./brain setup
+```
+
+Answer the questions. For a first run: any name or none, a new folder for the vault, tasks "In the vault", no recordings, routines optional. The command creates the vault, writes `_kit/INSTRUCTIONS.md` inside it, plus `CLAUDE.md` and `AGENTS.md` pointers so agents find the instructions on their own.
+
+### 2. Open the vault
+
+Open the folder in Obsidian ("Open folder as vault"). You will see `Inbox`, `wiki` (people, projects, meetings, days, concepts, logs), `Logs` and `Bases`. Two example notes show the format: delete them when you have real ones.
+
+### 3. Connect your agent
+
+- **Claude Code, Codex, Cursor:** start a session inside the vault folder. To have the second brain in every project, run `python3 tools/kit.py install --global` (it adds a marked block to `~/.claude/CLAUDE.md` and `~/.codex/AGENTS.md`).
+- **Claude Desktop or Cowork:** give it access to the vault folder, then paste `generated/claude-account.txt` once into your personal preferences.
+
+### 4. Use it
+
+Talk normally. Useful phrases:
+
+- "note that we decided to move the launch to March" saves a decision.
+- "what did we decide about the launch?" retrieves it.
+- "Anna Rossi is the new design lead" creates a person note.
+- "what do I have to do?" lists your tasks.
+
+At the end of meaningful work, agents tell you in one line what they saved.
+
+---
+
+## Intermediate
+
+### Tasks in LiberaMente
+
+`./brain add tasks-liberamente`, then add the LiberaMente connector to your agent. From now on commitments from meetings and memos go to your LiberaMente Inbox, and "what do I have to do?" reads LiberaMente live.
+
+### Meetings and voice memos
+
+Pick the recorders you use. Each one needs the shared `meetings` module, which `./brain add` turns on for you.
+
+- `./brain add recorder-google-meet`: install the Apps Script from the module folder in your Google account, and point the kit to the folder Google Drive for desktop syncs.
+- `./brain add recorder-wispr-flow`: turn on Wispr Flow's meeting recorder and add its connector.
+- `./brain add recorder-plaud`: pair your Plaud device and add its connector.
+
+Then say "process my meetings". A meeting recorded twice (for example Wispr Flow and Google Meet) becomes one note with both sources. Transcripts are never copied: only summaries, decisions and action items.
+
+### Daily routines
+
+`./brain add routines` asks for the morning and evening times. Try them by hand ("morning briefing"), then create two scheduled tasks in Claude Desktop or Cowork with the text in `generated/routine-morning.txt` and `generated/routine-evening.txt`. For agenda and mail, either add Google Calendar and Gmail connectors to your agent, or `./brain add google-context` for a twice-daily snapshot that never copies mail bodies.
+
+---
+
+## Advanced
+
+### Phone and web access
+
+`./brain add remote-access`, then follow `modules/remote-access/README.md`: the vault goes to a private GitHub repository synced by the Obsidian Git plugin, and a small Worker in your Cloudflare account exposes it as a connector to the Claude app. From the phone you can search, read, capture and append; nothing can be overwritten or deleted, and private folders stay unreachable.
+
+### Several agents, one set of rules
+
+Every agent reads the same `_kit/INSTRUCTIONS.md`. Change modules with `./brain`, never by editing that file: `./brain status` tells you if the vault has the current build.
+
+### Your own module
+
+Copy the closest folder in `modules/`, edit `module.json`, `instructions.md` and the prompt, then `./brain add <your-module>`. See `modules/README.md`.
+
+---
+
+## Troubleshooting
+
+| Problem | Fix |
+| --- | --- |
+| The agent does not seem to know the rules | Start a new session; check `./brain status`; for Claude Desktop paste `generated/claude-account.txt` |
+| `Error: module 'x' requires 'meetings'` | Use `./brain add x`, which adds requirements for you |
+| A recorder says its tools are missing | Add that service's connector to your agent and start a new session |
+| Routines did not run | Scheduled tasks run only while the app is open and the computer awake |
+| Phone search says "the vault is being indexed" | Repeat the request; the first index fills in a few calls |

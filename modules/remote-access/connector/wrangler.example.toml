@@ -1,0 +1,44 @@
+# Copy to wrangler.toml (ignored by Git) and fill the placeholders locally.
+name = "second-brain-remote"
+main = "src/index.ts"
+compatibility_date = "2026-08-01"
+# global_fetch_strictly_public: required by the OAuth provider to read the Client ID
+# Metadata Documents of MCP clients without reaching internal networks.
+compatibility_flags = ["nodejs_compat", "global_fetch_strictly_public"]
+
+# Main address only: no per-version previews (more surface, and OAuth would not work there).
+workers_dev = true
+preview_urls = false
+
+# Non-secret variables only. Secrets (GITHUB_TOKEN, GITHUB_OAUTH_CLIENT_ID,
+# GITHUB_OAUTH_CLIENT_SECRET, COOKIE_ENCRYPTION_KEY) and account values
+# (ALLOWED_GITHUB_LOGIN, PUBLIC_BASE_URL) are set with `wrangler secret put <NAME>`
+# and never written in this file.
+[vars]
+GITHUB_REPO = "<owner>/<vault-repo>"
+GITHUB_BRANCH = "main"
+RESERVED_SEGMENTS = "health,private,journal"
+INSTRUCTIONS_PATH = "_kit/INSTRUCTIONS.md"
+# Numeric id of the authorized GitHub account ("id" field of
+# https://api.github.com/users/<login>). While it is a placeholder the Worker answers 500.
+ALLOWED_GITHUB_ID = "PLACEHOLDER"
+
+# Cloudflare dashboard logs: only the Worker's console.log lines, which hold event
+# names and status codes (never paths, logins or tokens). Invocation logs stay off.
+[observability]
+enabled = true
+
+[observability.logs]
+enabled = true
+invocation_logs = false
+
+[[kv_namespaces]]
+binding = "VAULT_CACHE"
+# Replace with the id printed by `npx wrangler kv namespace create VAULT_CACHE`.
+id = "PLACEHOLDER"
+
+[[kv_namespaces]]
+binding = "OAUTH_KV"
+# Replace with the id printed by `npx wrangler kv namespace create OAUTH_KV`.
+# Holds registered clients, grants and the OAuth provider's tokens (tokens only as hashes).
+id = "PLACEHOLDER"

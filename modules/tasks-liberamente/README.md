@@ -1,0 +1,21 @@
+# Tasks in LiberaMente
+
+[LiberaMente](https://www.liberamente.app) is a task app built on the Getting Things Done method: Inbox, next actions, waiting, someday, contexts and projects, on web and phone. With this module your agent captures commitments from meetings, voice memos and conversations straight into your LiberaMente Inbox, and reads your tasks live when you ask what to do.
+
+**Use it when** you want tasks on your phone, with a real inbox and review flow, while the vault keeps the context.
+**Alternative:** `tasks-obsidian`, with no account.
+
+## Setup
+
+1. Create a LiberaMente account.
+2. Add the LiberaMente MCP connector to your agent (Claude: Settings, Connectors).
+3. Enable `tasks-liberamente` in `kit.config.json` and run `python3 tools/kit.py build --install`.
+4. Test it: ask your agent "capture a test task in my inbox", then delete the test task in the app.
+
+## What leaves your machine
+
+Task titles, notes and status are stored in your LiberaMente account. The vault itself is not sent to LiberaMente.
+
+## Turn it off
+
+Remove the module and rebuild. Your tasks stay in LiberaMente.

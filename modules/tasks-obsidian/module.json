@@ -1,0 +1,16 @@
+{
+  "id": "tasks-obsidian",
+  "name": "Tasks in Obsidian",
+  "summary": "Tasks live as notes in the vault, with a Bases view for open, done and overdue tasks.",
+  "category": "tasks",
+  "level": "base",
+  "requires": [],
+  "conflicts": [
+    "tasks-liberamente"
+  ],
+  "needs": [],
+  "data_leaves_your_machine": "Nothing beyond what your agent already sends to its model provider.",
+  "next_steps": [
+    "Nothing else to do: ask your agent \"what do I have to do?\""
+  ]
+}
