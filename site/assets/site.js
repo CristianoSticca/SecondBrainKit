@@ -18,7 +18,7 @@
   var code = document.getElementById("install-cmd");
   if (!btn || !code) return;
   var label = btn.textContent;
-  var text = "git clone https://github.com/CristianoSticca/SecondBrainKit.git && cd SecondBrainKit && ./brain setup";
+  var text = "npx create-second-brain";
   function selectText() {
     var r = document.createRange(); r.selectNodeContents(code);
     var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
@@ -91,7 +91,7 @@
     if (rnd() < 0.25) link(i, Math.floor(rnd() * CORE));
   }
 
-  var COLORS = { syn: [79, 227, 232], per: [255, 181, 71], loo: [216, 222, 240] };
+  var COLORS = { syn: [255, 216, 74], per: [240, 132, 76], loo: [245, 239, 228] };
   var sprites = {};
   Object.keys(COLORS).forEach(function (key) {
     var c = document.createElement("canvas"); c.width = c.height = 64;
@@ -141,9 +141,9 @@
 
   function tag(text, x, y, strong) {
     var w = ctx.measureText(text).width;
-    ctx.fillStyle = strong ? "rgba(5,7,15,0.85)" : "rgba(5,7,15,0.6)";
+    ctx.fillStyle = strong ? "rgba(29,26,22,0.88)" : "rgba(29,26,22,0.62)";
     ctx.fillRect(x - 4, y - 9, w + 8, 18);
-    ctx.fillStyle = strong ? "#ffffff" : "#c9d2ea"; ctx.fillText(text, x, y);
+    ctx.fillStyle = strong ? "#fffdf8" : "#e6dccb"; ctx.fillText(text, x, y);
   }
 
   function frame(t) {
@@ -161,12 +161,12 @@
         ctx.moveTo(proj[A * 3], proj[A * 3 + 1]); ctx.lineTo(proj[B * 3], proj[B * 3 + 1]);
       }
       var al = (pass ? 0.26 : 0.09) * (focus ? 0.35 : 1);
-      ctx.strokeStyle = "rgba(140,230,235," + al + ")";
+      ctx.strokeStyle = "rgba(255,216,74," + al + ")";
       ctx.stroke();
     }
     if (focus) {
       // The selected note's own links, bright and slightly curved, like fibres.
-      ctx.lineWidth = 1.3; ctx.strokeStyle = "rgba(150,245,248,0.75)";
+      ctx.lineWidth = 1.3; ctx.strokeStyle = "rgba(255,226,120,0.8)";
       ctx.beginPath();
       var sx0 = proj[selected * 3], sy0 = proj[selected * 3 + 1];
       var L = nodes[selected].links;
@@ -180,7 +180,7 @@
 
     if (!reduce) {
       var pulse = (t / 2400) % 1;
-      ctx.fillStyle = "rgba(200,255,255,0.9)";
+      ctx.fillStyle = "rgba(255,240,190,0.9)";
       for (var s2 = 0; s2 < edges.length; s2 += 23) {
         var a2 = edges[s2][0], b2 = edges[s2][1], pq = (pulse + (s2 % 7) / 7) % 1;
         ctx.fillRect(proj[a2 * 3] + (proj[b2 * 3] - proj[a2 * 3]) * pq - 0.9, proj[a2 * 3 + 1] + (proj[b2 * 3 + 1] - proj[a2 * 3 + 1]) * pq - 0.9, 1.8, 1.8);
@@ -297,4 +297,69 @@
   stage.addEventListener("pointercancel", function () { dragging = false; });
   if (card) card.querySelector("button").addEventListener("click", function () { select(-1); });
   document.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && selected >= 0) select(-1); });
+})();
+
+/* The hero sheet: the vault drawn in pen, nodes as small rings, the main notes filled in orange. Turns slowly. */
+(function () {
+  var cv = document.querySelector("[data-sketch]");
+  if (!cv) return;
+  var ctx = cv.getContext("2d");
+  if (!ctx) return;
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var seed = 11;
+  function r() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+  var P = [], E = [], i, j, small = window.innerWidth < 600, N = small ? 110 : 160;
+  for (i = 0; i < N; i++) {
+    var u = r() * 2 - 1, t = r() * Math.PI * 2, rad = Math.pow(r(), 0.6) * 0.8, q = Math.sqrt(1 - u * u);
+    P.push({ x: q * Math.cos(t) * rad, y: u * rad * 0.85, z: q * Math.sin(t) * rad, hub: i < 10 });
+  }
+  for (i = 0; i < N; i++) {
+    var k = Math.floor(r() * 3) + (P[i].hub ? 6 : 0);
+    for (j = 0; j < k; j++) {
+      var o = Math.floor(r() * N), a = P[i], b = P[o];
+      if (P[i].hub || Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z) < 0.63) E.push([i, o]);
+    }
+  }
+  var W = 0, H = 0, dpr = 1, ang = 0.6, visible = true;
+  function size() { dpr = Math.min(2, window.devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; }
+  size(); window.addEventListener("resize", size);
+  if ("IntersectionObserver" in window) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(cv);
+  function draw() {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+    var R = Math.min(W, H) * 0.46, cx = W / 2, cy = H / 2, ca = Math.cos(ang), sa = Math.sin(ang), pr = [];
+    for (var i = 0; i < N; i++) { var p = P[i], x = p.x * ca - p.z * sa, z = p.x * sa + p.z * ca, f = 2.4 / (2.4 + z); pr.push([cx + x * R * f, cy + p.y * R * f, f]); }
+    ctx.lineWidth = 0.8; ctx.strokeStyle = "rgba(29,26,22,0.28)"; ctx.beginPath();
+    for (i = 0; i < E.length; i++) { var a = pr[E[i][0]], b = pr[E[i][1]]; ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); }
+    ctx.stroke();
+    for (i = 0; i < N; i++) {
+      var s = pr[i];
+      ctx.beginPath(); ctx.arc(s[0], s[1], (P[i].hub ? 5.5 : 2.4) * s[2], 0, 6.283);
+      if (P[i].hub) { ctx.fillStyle = "#c2410c"; ctx.fill(); }
+      else { ctx.fillStyle = "#fffdf8"; ctx.fill(); ctx.lineWidth = 1; ctx.strokeStyle = "#1d1a16"; ctx.stroke(); }
+    }
+  }
+  function frame() { if (visible && W > 0) { draw(); ang += 0.0018; } requestAnimationFrame(frame); }
+  if (reduce) { draw(); window.addEventListener("resize", draw); } else requestAnimationFrame(frame);
+})();
+
+/* The demo video: chapters jump to their time once the video is on the page; until then they are a plain list. */
+(function () {
+  var box = document.querySelector("[data-demo]");
+  if (!box) return;
+  var video = box.querySelector("video");
+  var buttons = box.querySelectorAll(".chapters button");
+  if (!video) return;
+  function mark() {
+    var now = video.currentTime, cur = null;
+    for (var i = 0; i < buttons.length; i++) if (Number(buttons[i].getAttribute("data-t")) <= now + 0.25) cur = buttons[i];
+    for (i = 0; i < buttons.length; i++) buttons[i].setAttribute("aria-current", buttons[i] === cur ? "true" : "false");
+  }
+  for (var i = 0; i < buttons.length; i++) {
+    buttons[i].disabled = false;
+    buttons[i].addEventListener("click", function (e) {
+      video.currentTime = Number(e.currentTarget.getAttribute("data-t")) || 0;
+      var p = video.play(); if (p && p.catch) p.catch(function () {});
+    });
+  }
+  video.addEventListener("timeupdate", mark);
 })();
