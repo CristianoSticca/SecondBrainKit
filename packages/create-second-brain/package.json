@@ -1,6 +1,6 @@
 {
   "name": "create-second-brain",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Set up Second Brain Kit in one command: a memory your AI agents read and keep up to date, in plain Markdown.",
   "keywords": ["second-brain", "obsidian", "claude", "codex", "ai-agents", "markdown", "pkm"],
   "homepage": "https://cristianosticca.github.io/SecondBrainKit/",

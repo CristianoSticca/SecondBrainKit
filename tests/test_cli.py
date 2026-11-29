@@ -129,6 +129,20 @@ class CliTests(unittest.TestCase):
         self.assertFalse(self.config.exists())
         self.assertFalse(vault.exists())
 
+    def test_half_deleted_accent_from_terminal_does_not_crash(self):
+        # A terminal without a UTF-8 locale: Backspace on "à" left its first byte, read as "\udcc3".
+        vault = self.tmp / "v4"
+        answers = iter(["Nic\udcc3", "Italiano", "", str(vault), "", "", "n", "", "", "", "y"])
+        out = io.StringIO()
+        with mock.patch("builtins.input", lambda prompt="": next(answers, "")), redirect_stdout(out):
+            code = cli.cmd_setup(cli.Asker(), self.config)
+        self.assertEqual(code, 0, out.getvalue())
+        self.assertEqual(json.loads(self.config.read_text(encoding="utf-8"))["assistant_name"], "Nic")
+
+    def test_accented_answers_are_kept(self):
+        self.assertEqual(cli.clean_input("Niccolò"), "Niccolò")
+        self.assertEqual(cli.clean_input("caff\udcc3\udca8"), "caffè")  # bytes that do decode survive
+
 
 if __name__ == "__main__":
     unittest.main()

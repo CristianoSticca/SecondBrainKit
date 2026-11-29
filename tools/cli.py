@@ -61,6 +61,20 @@ def say(text: str = "") -> None:
 
 # ---------------------------------------------------------------- prompts
 
+def clean_input(value: str) -> str:
+    """Drop bytes that are not valid UTF-8 from a typed answer.
+
+    In a terminal without a UTF-8 locale (a bare Docker container, an old SSH session) Backspace can
+    delete half of an accented letter. Python then hands back the leftover byte as a lone surrogate,
+    which cannot be written to a file. Keep everything that decodes, drop the rest.
+    """
+    try:
+        value.encode("utf-8")
+        return value
+    except UnicodeEncodeError:
+        return value.encode("utf-8", "surrogateescape").decode("utf-8", "ignore")
+
+
 class Asker:
     """Reads answers from the terminal; tests pass a list of canned answers instead."""
 
@@ -72,11 +86,11 @@ class Asker:
         if self.answers is not None:
             if not self.answers:
                 self.ended = True
-            value = self.answers.pop(0) if self.answers else ""
+            value = clean_input(self.answers.pop(0) if self.answers else "")
             print(f"{prompt}{value}")
             return value
         try:
-            value = input(prompt)
+            value = clean_input(input(prompt))
         except EOFError:
             self.ended = True
             value = ""
